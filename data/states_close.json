@@ -1,24 +1,24 @@
 {
- "as_of": "2026-11-27T17:02:01-05:00",
- "session": "2026-11-27",
+ "as_of": "2026-11-30T17:03:32-05:00",
+ "session": "2026-11-30",
  "basis": "close",
- "reference_session": "2026-11-27",
+ "reference_session": "2026-11-30",
  "counts": {
-  "BROKEN": 9,
-  "STRESSED": 2,
-  "EARLY": 3,
-  "HEALTHY": 2,
-  "NONE": 7,
+  "BROKEN": 3,
+  "STRESSED": 0,
+  "EARLY": 6,
+  "HEALTHY": 5,
+  "NONE": 9,
   "NO BARS": 0
  },
  "cohorts": [
   {
-   "id": 17,
+   "id": 16,
    "label": "Cybersecurity",
    "n_live": 5,
    "n": 5,
-   "breadth": 0.6,
-   "rs20": -0.0671,
+   "breadth": 0.8,
+   "rs20": 0.0333,
    "note": ""
   },
   {
@@ -26,17 +26,17 @@
    "label": "Life-science",
    "n_live": 9,
    "n": 9,
-   "breadth": 0.2222,
-   "rs20": -0.0421,
+   "breadth": 0.4444,
+   "rs20": -0.0189,
    "note": ""
   },
   {
    "id": 1,
    "label": "Hardware",
-   "n_live": 51,
-   "n": 51,
-   "breadth": 0.1765,
-   "rs20": -0.1511,
+   "n_live": 63,
+   "n": 63,
+   "breadth": 0.4921,
+   "rs20": -0.1001,
    "note": ""
   },
   {
@@ -44,8 +44,8 @@
    "label": "Mega-cap-internet",
    "n_live": 3,
    "n": 3,
-   "breadth": 0.0,
-   "rs20": -0.0334,
+   "breadth": 1.0,
+   "rs20": 0.0498,
    "note": "triple, below cohort floor"
   },
   {
@@ -54,16 +54,16 @@
    "n_live": 10,
    "n": 10,
    "breadth": 0.4,
-   "rs20": 0.0003,
+   "rs20": -0.0155,
    "note": ""
   },
   {
-   "id": 3,
+   "id": 4,
    "label": "Banks",
    "n_live": 35,
    "n": 35,
-   "breadth": 0.2857,
-   "rs20": -0.0247,
+   "breadth": 0.2571,
+   "rs20": -0.0242,
    "note": ""
   },
   {
@@ -71,8 +71,8 @@
    "label": "Data-center cooling",
    "n_live": 5,
    "n": 5,
-   "breadth": 0.6,
-   "rs20": -0.02,
+   "breadth": 0.8,
+   "rs20": 0.0113,
    "note": ""
   }
  ],
@@ -80,28 +80,27 @@
   {
    "name": "CRWD",
    "role": "index",
-   "cohort_id": 17,
+   "cohort_id": 16,
    "single": false,
-   "state": "BROKEN",
+   "state": "EARLY",
    "prev": "BROKEN",
-   "days": 4,
-   "close": 217.2,
-   "pull": -0.1079,
-   "d20": -0.0546,
-   "d50": -0.1143,
-   "d200": 0.2215,
+   "days": 1,
+   "close": 235.24,
+   "pull": -0.0338,
+   "d20": 0.0338,
+   "d50": -0.0386,
+   "d200": 0.3187,
    "stretch": "",
    "hist": {
     "n": 12,
     "trough_vs_ma50": -0.0291,
     "held": 0.3333,
     "broken_n": 12,
-    "broken_ret20": 0.1115,
+    "broken_ret20": 0.1198,
     "broken_deep": 0.3333
    },
    "spark": {
     "close": [
-     270.04,
      272.67,
      278.86,
      265.44,
@@ -140,10 +139,10 @@
      208.97,
      210.86,
      209.3,
-     217.2
+     217.2,
+     235.24
     ],
     "ma20": [
-     239.53,
      242.2835,
      245.262,
      248.704,
@@ -182,10 +181,10 @@
      238.114,
      235.471,
      232.613,
-     229.745
+     229.745,
+     227.5475
     ],
     "ma50": [
-     218.065,
      219.7974,
      221.5852,
      223.5602,
@@ -224,10 +223,10 @@
      247.0448,
      246.5166,
      245.884,
-     245.2428
+     245.2428,
+     244.6728
     ],
     "ma200": [
-     152.8016,
      153.5424,
      154.2951,
      155.1019,
@@ -266,7 +265,8 @@
      176.1922,
      176.7427,
      177.2869,
-     177.8167
+     177.8167,
+     178.3829
     ],
     "hi10": 243.46
    },
@@ -280,111 +280,118 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     206.41,
-     210.96,
-     211.92,
-     213.775,
-     214.0,
-     214.935,
-     215.485,
-     216.8289,
-     217.2,
-     217.2,
-     217.2,
-     217.2,
-     217.2,
-     217.2
+     223.02,
+     224.4,
+     230.5,
+     233.345,
+     232.27,
+     233.19,
+     233.08,
+     233.92,
+     233.665,
+     232.925,
+     232.71,
+     233.785,
+     234.72,
+     235.3
     ],
-    "ref": 209.3
+    "ref": 217.2
    },
    "size": {
-    "atr": 15.1096,
-    "atr_pct": 0.06957,
+    "atr": 15.3875,
+    "atr_pct": 0.06541,
     "stop_atr": 2.5,
-    "stop_dollars": 37.774,
+    "stop_dollars": 38.4687,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 3,
-    "notional": 651.6
+    "notional": 705.72
    },
    "profile": {
-    "vol20": 61.13,
-    "atr_pct": 5.163,
-    "beta": 1.068,
-    "r2": 0.6936,
+    "vol20": 61.22,
+    "atr_pct": 5.181,
+    "beta": 1.086,
+    "r2": 0.6973,
     "block_label": "Cybersecurity",
     "block_kind": "cohort",
-    "block_id": "17",
+    "block_id": "16",
     "header": "",
     "named_near": "",
-    "line": "moves 61% vol  \u00b7  beta 1.07 to Cybersecurity  \u00b7  cohort explains 69%"
+    "line": "moves 61% vol  \u00b7  beta 1.09 to Cybersecurity  \u00b7  cohort explains 70%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 233.7216,
-      "label": "EARLY",
-      "state": "EARLY",
-      "pct": 7.606629834254153
+      "key": "ma20_at",
+      "price": 227.54749999999999,
+      "label": "MA20",
+      "state": "NONE",
+      "pct": -3.270064614861423
      },
      {
       "key": "ma50_at",
-      "price": 245.2428,
+      "price": 244.6728,
       "label": "MA50",
       "state": "HEALTHY",
-      "pct": 12.911049723756918
+      "pct": 4.009862268321718
+     },
+     {
+      "key": "broken_below",
+      "price": 223.9832,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -4.785240605339225
      }
     ],
     "stressed_below": 231.287,
     "broken_below": 223.9832,
-    "reclaim_above": 233.7216,
-    "ma20_at": 229.745,
-    "ma50_at": 245.2428,
-    "stop_at": 179.426,
-    "line": "NEXT  \u00b7  EARLY 233.72 (+7.6%)  \u00b7  MA50 245.24 (+12.9%) \u2192 HEALTHY"
+    "reclaim_above": null,
+    "ma20_at": 227.5475,
+    "ma50_at": 244.6728,
+    "stop_at": 196.7713,
+    "line": "NEXT  \u00b7  MA20 227.55 (-3.3%) \u2192 NONE  \u00b7  MA50 244.67 (+4.0%) \u2192 HEALTHY  \u00b7  BROKEN 223.98 (-4.8%)"
    },
    "history": {
-    "run_sessions": 4,
-    "state": "BROKEN",
-    "n": 11,
-    "thin": false,
-    "sentence": "Broken for 4 sessions. In the past year it broke 11 times; 9 of 11 got back to healthy within 40 sessions, typically taking 9. The other 2 did not.",
-    "compact": "past 11 BROKEN \u00b7 median 9 sessions to HEALTHY \u00b7 9 of 11 within 40",
-    "broken_median_sessions_to_healthy": 9,
-    "broken_reclaimed_within_40": 9
+    "run_sessions": 1,
+    "state": "EARLY",
+    "n": 3,
+    "thin": true,
+    "sentence": "Early for 1 sessions: above the 20-day, not yet above the 50-day. In the past year 3 early episodes resolved 2 times to healthy and 1 times back below the 20-day; conversions took about 3 sessions.  (n=3, thin)",
+    "compact": "past 3 EARLY \u00b7 n=3, thin",
+    "early_healthy_first": 2,
+    "early_median_sessions_to_healthy": 3
    },
    "last_transition": {
-    "date": "2026-11-23",
-    "from": "NONE",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "EARLY"
    }
   },
   {
    "name": "PANW",
    "role": "amplifier",
-   "cohort_id": 17,
+   "cohort_id": 16,
    "single": false,
    "state": "HEALTHY",
-   "prev": "EARLY",
-   "days": 1,
-   "close": 366.76,
-   "pull": 0.0139,
-   "d20": 0.0796,
-   "d50": 0.0016,
-   "d200": 0.2903,
-   "stretch": "S1",
+   "prev": "HEALTHY",
+   "days": 2,
+   "close": 403.96,
+   "pull": 0.1014,
+   "d20": 0.1915,
+   "d50": 0.1037,
+   "d200": 0.4162,
+   "stretch": "S3",
    "hist": {
     "n": 14,
     "trough_vs_ma50": 0.0049,
@@ -395,7 +402,6 @@
    },
    "spark": {
     "close": [
-     403.24,
      406.76,
      419.91,
      405.57,
@@ -434,10 +440,10 @@
      353.43,
      352.99,
      356.14,
-     366.76
+     366.76,
+     403.96
     ],
     "ma20": [
-     367.4045,
      370.9695,
      374.6445,
      378.791,
@@ -476,10 +482,10 @@
      345.9265,
      344.075,
      341.6395,
-     339.722
+     339.722,
+     339.0315
     ],
     "ma50": [
-     360.3086,
      361.8608,
      363.5202,
      365.572,
@@ -518,10 +524,10 @@
      367.4216,
      367.0114,
      366.5694,
-     366.1792
+     366.1792,
+     366.0132
     ],
     "ma200": [
-     249.2533,
      250.3401,
      251.4384,
      252.6208,
@@ -560,9 +566,10 @@
      281.3842,
      282.3547,
      283.2896,
-     284.2428
+     284.2428,
+     285.2501
     ],
-    "hi10": 361.73
+    "hi10": 366.76
    },
    "px_src": "close",
    "intraday": {
@@ -574,102 +581,102 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     344.8,
-     349.32,
-     356.27,
-     356.39,
-     356.32,
-     360.32,
-     361.75,
-     368.2384,
-     366.76,
-     366.76,
-     366.76,
-     366.76,
-     366.76,
-     366.76
+     387.28,
+     392.13,
+     400.08,
+     405.215,
+     406.445,
+     406.48,
+     406.6884,
+     409.1501,
+     409.55,
+     408.39,
+     406.08,
+     406.245,
+     407.445,
+     404.66
     ],
-    "ref": 356.14
+    "ref": 366.76
    },
    "size": {
-    "atr": 20.513,
-    "atr_pct": 0.05593,
+    "atr": 22.373,
+    "atr_pct": 0.05538,
     "stop_atr": 2.5,
-    "stop_dollars": 51.2825,
+    "stop_dollars": 55.9325,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 2,
-    "notional": 733.52
+    "notional": 807.92
    },
    "profile": {
-    "vol20": 59.49,
-    "atr_pct": 5.101,
-    "beta": 0.956,
-    "r2": 0.7793,
+    "vol20": 59.61,
+    "atr_pct": 5.169,
+    "beta": 0.972,
+    "r2": 0.7669,
     "block_label": "Cybersecurity",
     "block_kind": "cohort",
-    "block_id": "17",
+    "block_id": "16",
     "header": "",
     "named_near": "",
-    "line": "moves 59% vol  \u00b7  beta 0.96 to Cybersecurity  \u00b7  cohort explains 78%"
+    "line": "moves 60% vol  \u00b7  beta 0.97 to Cybersecurity  \u00b7  cohort explains 77%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "stressed_below",
-      "price": 343.6435,
+      "price": 348.42199999999997,
       "label": "STRESSED",
       "state": "STRESSED",
-      "pct": -6.302895626567773
-     },
-     {
-      "key": "ma20_at",
-      "price": 339.72200000000004,
-      "label": "MA20",
-      "state": "STRESSED",
-      "pct": -7.372123459483026
-     },
-     {
-      "key": "broken_below",
-      "price": 332.7916,
-      "label": "BROKEN",
-      "state": "BROKEN",
-      "pct": -9.261751554149845
+      "pct": -13.748390929795029
      },
      {
       "key": "stop_at",
-      "price": 315.47749999999996,
+      "price": 348.0275,
       "label": "stop",
+      "state": "STRESSED",
+      "pct": -13.84604911377364
+     },
+     {
+      "key": "ma20_at",
+      "price": 339.0315,
+      "label": "MA20",
+      "state": "STRESSED",
+      "pct": -16.073002277453206
+     },
+     {
+      "key": "broken_below",
+      "price": 337.4192,
+      "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -13.982577162176913
+      "pct": -16.472125953064655
      }
     ],
-    "stressed_below": 343.6435,
-    "broken_below": 332.7916,
+    "stressed_below": 348.422,
+    "broken_below": 337.4192,
     "reclaim_above": null,
-    "ma20_at": 339.722,
-    "ma50_at": 366.1792,
-    "stop_at": 315.4775,
-    "line": "NEXT  \u00b7  STRESSED 343.64 (-6.3%)  \u00b7  MA20 339.72 (-7.4%) \u2192 STRESSED  \u00b7  BROKEN 332.79 (-9.3%)  \u00b7  stop 315.48 (-14.0%) \u2192 BROKEN"
+    "ma20_at": 339.0315,
+    "ma50_at": 366.0132,
+    "stop_at": 348.0275,
+    "line": "NEXT  \u00b7  STRESSED 348.42 (-13.7%)  \u00b7  stop 348.03 (-13.8%) \u2192 STRESSED  \u00b7  MA20 339.03 (-16.1%) \u2192 STRESSED  \u00b7  BROKEN 337.42 (-16.5%)"
    },
    "history": {
-    "run_sessions": 1,
+    "run_sessions": 2,
     "state": "HEALTHY",
     "n": 9,
     "thin": false,
-    "sentence": "Healthy for 1 sessions. Over the past year this name's healthy runs usually lasted about 6 sessions (half ended between 3 and 12; the longest was 33). This run is shorter than usual.",
-    "compact": "run 1 \u00b7 typical 6 (IQR 3-12, longest 33, n=9)",
+    "sentence": "Healthy for 2 sessions. Over the past year this name's healthy runs usually lasted about 6 sessions (half ended between 3 and 12; the longest was 33). This run is shorter than usual.",
+    "compact": "run 2 \u00b7 typical 6 (IQR 3-12, longest 33, n=9)",
     "healthy_median": 6,
     "healthy_p25": 3,
     "healthy_p75": 12,
@@ -688,12 +695,12 @@
    "single": false,
    "state": "NONE",
    "prev": "NONE",
-   "days": 4,
-   "close": 683.04,
-   "pull": -0.0245,
-   "d20": -0.0187,
-   "d50": 0.0018,
-   "d200": 0.2186,
+   "days": 5,
+   "close": 687.9,
+   "pull": -0.0176,
+   "d20": -0.0098,
+   "d50": 0.0082,
+   "d200": 0.2255,
    "stretch": "",
    "hist": {
     "n": 4,
@@ -705,7 +712,6 @@
    },
    "spark": {
     "close": [
-     654.8,
      676.76,
      656.58,
      662.06,
@@ -744,10 +750,10 @@
      688.08,
      695.62,
      685.52,
-     683.04
+     683.04,
+     687.9
     ],
     "ma20": [
-     644.4435,
      646.262,
      649.411,
      652.089,
@@ -786,10 +792,10 @@
      696.672,
      696.8315,
      696.9615,
-     696.03
+     696.03,
+     694.723
     ],
     "ma50": [
-     615.7992,
      617.4488,
      619.6188,
      621.5598,
@@ -828,10 +834,10 @@
      678.4938,
      679.983,
      681.0676,
-     681.8094
+     681.8094,
+     682.3038
     ],
     "ma200": [
-     542.2134,
      542.6079,
      543.1409,
      543.611,
@@ -870,7 +876,8 @@
      558.3297,
      559.056,
      559.8003,
-     560.5289
+     560.5289,
+     561.3082
     ],
     "hi10": 700.22
    },
@@ -884,87 +891,87 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     683.59,
-     675.295,
-     679.58,
-     681.08,
-     679.89,
-     682.135,
-     682.165,
-     682.27,
-     683.04,
-     683.04,
-     683.04,
-     683.04,
-     683.04,
-     683.04
+     687.505,
+     691.195,
+     689.045,
+     688.59,
+     682.52,
+     683.02,
+     684.085,
+     685.51,
+     684.68,
+     686.61,
+     686.015,
+     687.545,
+     689.36,
+     689.225
     ],
-    "ref": 685.52
+    "ref": 683.04
    },
    "size": {
-    "atr": 18.2477,
-    "atr_pct": 0.02672,
+    "atr": 16.7677,
+    "atr_pct": 0.02438,
     "stop_atr": 2.5,
-    "stop_dollars": 45.6192,
+    "stop_dollars": 41.9192,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 3,
-    "notional": 2049.12
+    "notional": 2063.7
    },
    "profile": {
     "vol20": 28.43,
     "atr_pct": 2.868,
-    "beta": 0.912,
-    "r2": 0.709,
+    "beta": 0.902,
+    "r2": 0.7044,
     "block_label": "Life-science",
     "block_kind": "cohort",
     "block_id": "12",
     "header": "",
     "named_near": "",
-    "line": "moves 28% vol  \u00b7  beta 0.91 to Life-science  \u00b7  cohort explains 71%"
+    "line": "moves 28% vol  \u00b7  beta 0.90 to Life-science  \u00b7  cohort explains 70%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 696.03,
+      "price": 694.7230000000001,
       "label": "MA20",
       "state": "HEALTHY",
-      "pct": 1.9017919887561519
+      "pct": 0.9918592818723759
      },
      {
       "key": "broken_below",
       "price": 644.2024,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -5.6859920356055245
+      "pct": -6.352318650966704
      }
     ],
     "stressed_below": 665.209,
     "broken_below": 644.2024,
     "reclaim_above": null,
-    "ma20_at": 696.03,
-    "ma50_at": 681.8094,
-    "stop_at": 637.4207,
-    "line": "NEXT  \u00b7  MA20 696.03 (+1.9%) \u2192 HEALTHY  \u00b7  BROKEN 644.20 (-5.7%)"
+    "ma20_at": 694.723,
+    "ma50_at": 682.3038,
+    "stop_at": 645.9807,
+    "line": "NEXT  \u00b7  MA20 694.72 (+1.0%) \u2192 HEALTHY  \u00b7  BROKEN 644.20 (-6.4%)"
    },
    "history": {
-    "run_sessions": 4,
+    "run_sessions": 5,
     "state": "NONE",
     "n": 8,
     "thin": false,
-    "sentence": "Below the 20-day for 4 sessions. In the past year it spent 24 percent of sessions here, in 7 episodes that typically lasted 4 sessions (longest 15). 5 of them ended with a close back above the 20-day; 1 slid on to broken.",
+    "sentence": "Below the 20-day for 5 sessions. In the past year it spent 24 percent of sessions here, in 7 episodes that typically lasted 4 sessions (longest 15). 5 of them ended with a close back above the 20-day; 1 slid on to broken.",
     "compact": "past 7 below the 20-day \u00b7 median 4 sessions \u00b7 24% of the year \u00b7 reclaimed 5 \u00b7 broke 1"
    },
    "last_transition": {
@@ -978,26 +985,25 @@
    "role": "amplifier",
    "cohort_id": 12,
    "single": false,
-   "state": "NONE",
+   "state": "HEALTHY",
    "prev": "NONE",
-   "days": 4,
-   "close": 337.39,
-   "pull": -0.01,
-   "d20": -0.0037,
-   "d50": 0.0554,
-   "d200": 0.4472,
+   "days": 1,
+   "close": 346.64,
+   "pull": 0.0248,
+   "d20": 0.0295,
+   "d50": 0.0805,
+   "d200": 0.4815,
    "stretch": "",
    "hist": {
     "n": 6,
     "trough_vs_ma50": 0.0528,
     "held": 0.8333,
     "broken_n": 9,
-    "broken_ret20": -0.0034,
-    "broken_deep": 0.4444
+    "broken_ret20": 0.0239,
+    "broken_deep": 0.3333
    },
    "spark": {
     "close": [
-     290.19,
      310.77,
      304.96,
      300.3,
@@ -1036,10 +1042,10 @@
      338.26,
      336.13,
      332.08,
-     337.39
+     337.39,
+     346.64
     ],
     "ma20": [
-     283.6235,
      283.4655,
      284.579,
      285.789,
@@ -1078,10 +1084,10 @@
      342.8315,
      341.881,
      340.7455,
-     338.6505
+     338.6505,
+     336.715
     ],
     "ma50": [
-     274.8488,
      276.0668,
      277.7506,
      279.3638,
@@ -1120,10 +1126,10 @@
      315.9506,
      317.2536,
      318.5186,
-     319.692
+     319.692,
+     320.8064
     ],
     "ma200": [
-     209.51,
      209.9702,
      210.5479,
      211.0928,
@@ -1162,9 +1168,10 @@
      230.874,
      231.6193,
      232.3715,
-     233.1256
+     233.1256,
+     233.9827
     ],
-    "hi10": 340.81
+    "hi10": 338.26
    },
    "px_src": "close",
    "intraday": {
@@ -1176,93 +1183,111 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     336.0075,
-     332.475,
-     336.25,
-     336.41,
-     335.95,
-     334.985,
-     334.72,
-     337.39,
-     337.39,
-     337.39,
-     337.39,
-     337.39,
-     337.39,
-     337.39
+     344.54,
+     344.97,
+     344.39,
+     344.95,
+     341.975,
+     343.76,
+     343.68,
+     344.595,
+     344.545,
+     345.2001,
+     344.6,
+     346.22,
+     347.085,
+     346.55
     ],
-    "ref": 332.08
+    "ref": 337.39
    },
    "size": {
-    "atr": 14.4007,
-    "atr_pct": 0.04268,
+    "atr": 13.9982,
+    "atr_pct": 0.04038,
     "stop_atr": 2.5,
-    "stop_dollars": 36.0018,
+    "stop_dollars": 34.9955,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 4,
-    "notional": 1349.56
+    "notional": 1386.56
    },
    "profile": {
-    "vol20": 46.21,
-    "atr_pct": 3.928,
-    "beta": 1.365,
-    "r2": 0.5583,
+    "vol20": 46.6,
+    "atr_pct": 3.934,
+    "beta": 1.375,
+    "r2": 0.5624,
     "block_label": "Life-science",
     "block_kind": "cohort",
     "block_id": "12",
     "header": "",
     "named_near": "",
-    "line": "moves 46% vol  \u00b7  beta 1.36 to Life-science  \u00b7  cohort explains 56%"
+    "line": "moves 47% vol  \u00b7  beta 1.38 to Life-science  \u00b7  cohort explains 56%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 338.6505,
+      "price": 336.71500000000003,
       "label": "MA20",
-      "state": "HEALTHY",
-      "pct": 0.3736032484661811
+      "state": "NONE",
+      "pct": -2.863201015462713
+     },
+     {
+      "key": "stressed_below",
+      "price": 321.347,
+      "label": "STRESSED",
+      "state": "STRESSED",
+      "pct": -7.29661897069005
+     },
+     {
+      "key": "stop_at",
+      "price": 311.6445,
+      "label": "stop",
+      "state": "STRESSED",
+      "pct": -10.095632356335106
      },
      {
       "key": "broken_below",
-      "price": 313.5452,
+      "price": 311.1992,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -7.067429384391943
+      "pct": -10.224094161089303
      }
     ],
-    "stressed_below": 323.7695,
-    "broken_below": 313.5452,
+    "stressed_below": 321.347,
+    "broken_below": 311.1992,
     "reclaim_above": null,
-    "ma20_at": 338.6505,
-    "ma50_at": 319.692,
-    "stop_at": 301.3882,
-    "line": "NEXT  \u00b7  MA20 338.65 (+0.4%) \u2192 HEALTHY  \u00b7  BROKEN 313.55 (-7.1%)"
+    "ma20_at": 336.715,
+    "ma50_at": 320.8064,
+    "stop_at": 311.6445,
+    "line": "NEXT  \u00b7  MA20 336.72 (-2.9%) \u2192 NONE  \u00b7  STRESSED 321.35 (-7.3%)  \u00b7  stop 311.64 (-10.1%) \u2192 STRESSED  \u00b7  BROKEN 311.20 (-10.2%)"
    },
    "history": {
-    "run_sessions": 4,
-    "state": "NONE",
+    "run_sessions": 1,
+    "state": "HEALTHY",
     "n": 9,
     "thin": false,
-    "sentence": "Below the 20-day for 4 sessions. In the past year it spent 10 percent of sessions here, in 9 episodes that typically lasted 2 sessions (longest 5). 8 of them ended with a close back above the 20-day; 1 slid on to broken.",
-    "compact": "past 9 below the 20-day \u00b7 median 2 sessions \u00b7 10% of the year \u00b7 reclaimed 8 \u00b7 broke 1"
+    "sentence": "Healthy for 1 sessions. Over the past year this name's healthy runs usually lasted about 10 sessions (half ended between 3 and 25; the longest was 35). This run is shorter than usual.",
+    "compact": "run 1 \u00b7 typical 10 (IQR 3-25, longest 35, n=9)",
+    "healthy_median": 10,
+    "healthy_p25": 3,
+    "healthy_p75": 25,
+    "healthy_max": 35
    },
    "last_transition": {
-    "date": "2026-11-23",
-    "from": "BROKEN",
-    "to": "NONE"
+    "date": "2026-11-30",
+    "from": "NONE",
+    "to": "HEALTHY"
    }
   },
   {
@@ -1270,14 +1295,14 @@
    "role": "amplifier",
    "cohort_id": 12,
    "single": false,
-   "state": "BROKEN",
+   "state": "NONE",
    "prev": "BROKEN",
-   "days": 6,
-   "close": 249.39,
-   "pull": -0.0801,
-   "d20": -0.0518,
-   "d50": -0.0621,
-   "d200": 0.1701,
+   "days": 1,
+   "close": 254.69,
+   "pull": -0.0393,
+   "d20": -0.0269,
+   "d50": -0.0407,
+   "d200": 0.193,
    "stretch": "",
    "hist": {
     "n": 9,
@@ -1285,11 +1310,10 @@
     "held": 0.5556,
     "broken_n": 5,
     "broken_ret20": 0.0271,
-    "broken_deep": 0.2
+    "broken_deep": 0.0
    },
    "spark": {
     "close": [
-     258.21,
      266.09,
      259.98,
      258.11,
@@ -1328,10 +1352,10 @@
      251.92,
      252.01,
      251.12,
-     249.39
+     249.39,
+     254.69
     ],
     "ma20": [
-     266.871,
      266.2005,
      266.1165,
      266.155,
@@ -1370,10 +1394,10 @@
      266.47,
      265.386,
      264.409,
-     263.013
+     263.013,
+     261.7295
     ],
     "ma50": [
-     252.7776,
      253.7954,
      254.9562,
      255.8914,
@@ -1412,10 +1436,10 @@
      266.884,
      266.609,
      266.2558,
-     265.9018
+     265.9018,
+     265.5008
     ],
     "ma200": [
-     205.6599,
      205.8328,
      206.0548,
      206.2476,
@@ -1454,9 +1478,10 @@
      212.1685,
      212.4907,
      212.7874,
-     213.1308
+     213.1308,
+     213.4918
     ],
-    "hi10": 271.11
+    "hi10": 265.12
    },
    "px_src": "close",
    "intraday": {
@@ -1468,95 +1493,93 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     252.765,
-     248.35,
-     250.87,
-     250.87,
-     250.955,
-     250.01,
-     249.57,
-     249.39,
-     249.39,
-     249.39,
-     249.39,
-     249.39,
-     249.39,
-     249.39
+     251.96,
+     253.31,
+     254.01,
+     254.59,
+     252.95,
+     252.685,
+     253.53,
+     254.77,
+     254.825,
+     255.76,
+     255.05,
+     255.85,
+     255.72,
+     254.9
     ],
-    "ref": 251.12
+    "ref": 249.39
    },
    "size": {
-    "atr": 8.4846,
-    "atr_pct": 0.03402,
+    "atr": 8.4103,
+    "atr_pct": 0.03302,
     "stop_atr": 2.5,
-    "stop_dollars": 21.2114,
+    "stop_dollars": 21.0257,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 7,
-    "notional": 1745.73
+    "notional": 1782.83
    },
    "profile": {
     "vol20": 28.92,
     "atr_pct": 3.07,
-    "beta": 0.855,
-    "r2": 0.4145,
+    "beta": 0.843,
+    "r2": 0.4182,
     "block_label": "Life-science",
     "block_kind": "cohort",
     "block_id": "12",
     "header": "",
     "named_near": "",
-    "line": "moves 29% vol  \u00b7  beta 0.85 to Life-science  \u00b7  cohort explains 41%"
+    "line": "moves 29% vol  \u00b7  beta 0.84 to Life-science  \u00b7  cohort explains 42%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 260.2656,
-      "label": "NONE",
-      "state": "NONE",
-      "pct": 4.360880548538448
+      "key": "ma20_at",
+      "price": 261.72950000000003,
+      "label": "MA20",
+      "state": "EARLY",
+      "pct": 2.76394832934157
      },
      {
-      "key": "ma50_at",
-      "price": 265.9018,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 6.620874934841003
+      "key": "broken_below",
+      "price": 243.9104,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -4.232439436177304
      }
     ],
-    "stressed_below": 257.5545,
-    "broken_below": 249.4212,
-    "reclaim_above": 260.2656,
-    "ma20_at": 263.013,
-    "ma50_at": 265.9018,
-    "stop_at": 228.1785,
-    "line": "NEXT  \u00b7  NONE 260.27 (+4.4%)  \u00b7  MA50 265.90 (+6.6%) \u2192 HEALTHY"
+    "stressed_below": 251.864,
+    "broken_below": 243.9104,
+    "reclaim_above": null,
+    "ma20_at": 261.7295,
+    "ma50_at": 265.5008,
+    "stop_at": 233.6643,
+    "line": "NEXT  \u00b7  MA20 261.73 (+2.8%) \u2192 EARLY  \u00b7  BROKEN 243.91 (-4.2%)"
    },
    "history": {
-    "run_sessions": 6,
-    "state": "BROKEN",
-    "n": 4,
-    "thin": true,
-    "sentence": "Broken for 6 sessions. In the past year it broke 4 times; 3 of 4 got back to healthy within 40 sessions, typically taking 15. The other 1 did not.  (n=4, thin)",
-    "compact": "past 4 BROKEN \u00b7 n=4, thin",
-    "broken_median_sessions_to_healthy": 15,
-    "broken_reclaimed_within_40": 3
+    "run_sessions": 1,
+    "state": "NONE",
+    "n": 10,
+    "thin": false,
+    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 13 percent of sessions here, in 7 episodes that typically lasted 3 sessions (longest 12). 4 of them ended with a close back above the 20-day; 2 slid on to broken.",
+    "compact": "past 7 below the 20-day \u00b7 median 3 sessions \u00b7 13% of the year \u00b7 reclaimed 4 \u00b7 broke 2"
    },
    "last_transition": {
-    "date": "2026-11-19",
-    "from": "STRESSED",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "NONE"
    }
   },
   {
@@ -1566,24 +1589,23 @@
    "single": false,
    "state": "BROKEN",
    "prev": "BROKEN",
-   "days": 9,
-   "close": 192.69,
-   "pull": -0.1758,
-   "d20": -0.1057,
-   "d50": -0.2668,
-   "d200": -0.3188,
+   "days": 10,
+   "close": 198.08,
+   "pull": -0.1232,
+   "d20": -0.0673,
+   "d50": -0.2419,
+   "d200": -0.2992,
    "stretch": "",
    "hist": {
     "n": 11,
     "trough_vs_ma50": 0.0549,
     "held": 0.6364,
-    "broken_n": 15,
-    "broken_ret20": -0.0166,
-    "broken_deep": 0.5333
+    "broken_n": 14,
+    "broken_ret20": 0.0068,
+    "broken_deep": 0.5
    },
    "spark": {
     "close": [
-     347.49,
      345.8,
      333.89,
      329.51,
@@ -1622,10 +1644,10 @@
      209.76,
      196.16,
      185.01,
-     192.69
+     192.69,
+     198.08
     ],
     "ma20": [
-     302.682,
      305.4235,
      307.331,
      308.0045,
@@ -1664,10 +1686,10 @@
      222.522,
      221.135,
      218.9005,
-     215.46
+     215.46,
+     212.375
     ],
     "ma50": [
-     305.4956,
      306.0498,
      306.8616,
      307.7072,
@@ -1706,10 +1728,10 @@
      267.262,
      265.9874,
      264.4932,
-     262.8088
+     262.8088,
+     261.2764
     ],
     "ma200": [
-     274.1505,
      275.0664,
      275.9791,
      276.8736,
@@ -1748,9 +1770,10 @@
      283.3517,
      283.2455,
      283.0799,
-     282.8718
+     282.8718,
+     282.6597
     ],
-    "hi10": 233.78
+    "hi10": 225.92
    },
    "px_src": "close",
    "intraday": {
@@ -1762,87 +1785,87 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     187.255,
-     183.85,
-     187.04,
-     188.58,
-     189.23,
-     189.15,
-     188.27,
-     192.07,
-     192.69,
-     192.69,
-     192.69,
-     192.69,
-     192.69,
-     192.69
+     196.68,
+     197.27,
+     197.94,
+     199.72,
+     200.23,
+     201.5,
+     201.4196,
+     200.86,
+     199.65,
+     198.975,
+     198.1101,
+     196.78,
+     196.67,
+     198.23
     ],
-    "ref": 185.01
+    "ref": 192.69
    },
    "size": {
-    "atr": 17.7168,
-    "atr_pct": 0.09194,
+    "atr": 16.8611,
+    "atr_pct": 0.08512,
     "stop_atr": 2.5,
-    "stop_dollars": 44.292,
+    "stop_dollars": 42.1527,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 3,
-    "notional": 578.07
+    "notional": 594.24
    },
    "profile": {
     "vol20": 60.73,
-    "atr_pct": 6.63,
-    "beta": 1.604,
-    "r2": 0.7984,
+    "atr_pct": 6.642,
+    "beta": 1.554,
+    "r2": 0.7963,
     "block_label": "Hardware",
     "block_kind": "cohort",
     "block_id": "1",
     "header": "",
     "named_near": "",
-    "line": "moves 61% vol  \u00b7  beta 1.60 to Hardware  \u00b7  cohort explains 80%"
+    "line": "moves 61% vol  \u00b7  beta 1.55 to Hardware  \u00b7  cohort explains 80%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "reclaim_above",
-      "price": 224.4288,
+      "price": 216.8832,
       "label": "EARLY",
       "state": "EARLY",
-      "pct": 16.471430795578378
+      "pct": 9.49273021001613
      },
      {
       "key": "ma50_at",
-      "price": 262.8088,
+      "price": 261.27639999999997,
       "label": "MA50",
       "state": "HEALTHY",
-      "pct": 36.38943380559449
+      "pct": 31.904483037156673
      }
     ],
-    "stressed_below": 222.091,
-    "broken_below": 215.0776,
-    "reclaim_above": 224.4288,
-    "ma20_at": 215.46,
-    "ma50_at": 262.8088,
-    "stop_at": 148.398,
-    "line": "NEXT  \u00b7  EARLY 224.43 (+16.5%)  \u00b7  MA50 262.81 (+36.4%) \u2192 HEALTHY"
+    "stressed_below": 214.624,
+    "broken_below": 207.8464,
+    "reclaim_above": 216.8832,
+    "ma20_at": 212.375,
+    "ma50_at": 261.2764,
+    "stop_at": 155.9273,
+    "line": "NEXT  \u00b7  EARLY 216.88 (+9.5%)  \u00b7  MA50 261.28 (+31.9%) \u2192 HEALTHY"
    },
    "history": {
-    "run_sessions": 9,
+    "run_sessions": 10,
     "state": "BROKEN",
     "n": 14,
     "thin": false,
-    "sentence": "Broken for 9 sessions. In the past year it broke 14 times; 14 of 14 got back to healthy within 40 sessions, typically taking 6.5.",
+    "sentence": "Broken for 10 sessions. In the past year it broke 14 times; 14 of 14 got back to healthy within 40 sessions, typically taking 6.5.",
     "compact": "past 14 BROKEN \u00b7 median 6.5 sessions to HEALTHY \u00b7 14 of 14 within 40",
     "broken_median_sessions_to_healthy": 6.5,
     "broken_reclaimed_within_40": 14
@@ -1860,24 +1883,23 @@
    "single": false,
    "state": "BROKEN",
    "prev": "BROKEN",
-   "days": 9,
-   "close": 322.04,
-   "pull": -0.1546,
-   "d20": -0.0997,
-   "d50": -0.2333,
-   "d200": -0.2798,
+   "days": 10,
+   "close": 331.63,
+   "pull": -0.1049,
+   "d20": -0.0598,
+   "d50": -0.2069,
+   "d200": -0.2582,
    "stretch": "",
    "hist": {
     "n": 8,
     "trough_vs_ma50": 0.0492,
     "held": 0.75,
     "broken_n": 15,
-    "broken_ret20": -0.0805,
+    "broken_ret20": -0.0546,
     "broken_deep": 0.6
    },
    "spark": {
     "close": [
-     540.04,
      542.28,
      530.27,
      520.65,
@@ -1916,10 +1938,10 @@
      346.87,
      323.76,
      311.18,
-     322.04
+     322.04,
+     331.63
     ],
     "ma20": [
-     463.7635,
      468.97,
      473.3485,
      476.2225,
@@ -1958,10 +1980,10 @@
      368.6017,
      366.5657,
      362.9572,
-     357.7163
+     357.7163,
+     352.7353
     ],
     "ma50": [
-     487.5582,
      487.103,
      487.2236,
      487.4912,
@@ -2000,10 +2022,10 @@
      425.6387,
      424.0919,
      422.1437,
-     420.0597
+     420.0597,
+     418.1525
     ],
     "ma200": [
-     426.2562,
      427.65,
      429.0672,
      430.4772,
@@ -2042,9 +2064,10 @@
      447.1513,
      447.2731,
      447.239,
-     447.1496
+     447.1496,
+     447.0604
     ],
-    "hi10": 380.95
+    "hi10": 370.5
    },
    "px_src": "close",
    "intraday": {
@@ -2056,87 +2079,87 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     315.705,
-     309.09,
-     313.305,
-     314.04,
-     314.61,
-     315.4999,
-     314.16,
-     319.2,
-     322.04,
-     322.04,
-     322.04,
-     322.04,
-     322.04,
-     322.04
+     333.19,
+     333.325,
+     332.835,
+     337.92,
+     334.95,
+     337.8354,
+     337.675,
+     336.2218,
+     335.96,
+     335.55,
+     333.8,
+     331.51,
+     331.455,
+     332.455
     ],
-    "ref": 311.18
+    "ref": 322.04
    },
    "size": {
-    "atr": 28.7282,
-    "atr_pct": 0.08921,
+    "atr": 26.9878,
+    "atr_pct": 0.08138,
     "stop_atr": 2.5,
-    "stop_dollars": 71.8204,
+    "stop_dollars": 67.4695,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 2,
-    "notional": 644.08
+    "notional": 663.26
    },
    "profile": {
     "vol20": 53.62,
     "atr_pct": 5.662,
-    "beta": 1.471,
-    "r2": 0.7898,
+    "beta": 1.421,
+    "r2": 0.787,
     "block_label": "Hardware",
     "block_kind": "cohort",
     "block_id": "1",
     "header": "",
     "named_near": "",
-    "line": "moves 54% vol  \u00b7  beta 1.47 to Hardware  \u00b7  cohort explains 79%"
+    "line": "moves 54% vol  \u00b7  beta 1.42 to Hardware  \u00b7  cohort explains 79%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "reclaim_above",
-      "price": 365.712,
+      "price": 355.68,
       "label": "EARLY",
       "state": "EARLY",
-      "pct": 13.56104831697924
+      "pct": 7.252058016464136
      },
      {
       "key": "ma50_at",
-      "price": 420.0597,
+      "price": 418.1525,
       "label": "MA50",
       "state": "HEALTHY",
-      "pct": 30.43711961247051
+      "pct": 26.090070259023612
      }
     ],
-    "stressed_below": 361.9025,
-    "broken_below": 350.474,
-    "reclaim_above": 365.712,
-    "ma20_at": 357.7163,
-    "ma50_at": 420.0597,
-    "stop_at": 250.2195,
-    "line": "NEXT  \u00b7  EARLY 365.71 (+13.6%)  \u00b7  MA50 420.06 (+30.4%) \u2192 HEALTHY"
+    "stressed_below": 351.975,
+    "broken_below": 340.86,
+    "reclaim_above": 355.68,
+    "ma20_at": 352.7353,
+    "ma50_at": 418.1525,
+    "stop_at": 264.1605,
+    "line": "NEXT  \u00b7  EARLY 355.68 (+7.3%)  \u00b7  MA50 418.15 (+26.1%) \u2192 HEALTHY"
    },
    "history": {
-    "run_sessions": 9,
+    "run_sessions": 10,
     "state": "BROKEN",
     "n": 13,
     "thin": false,
-    "sentence": "Broken for 9 sessions. In the past year it broke 13 times; 13 of 13 got back to healthy within 40 sessions, typically taking 7.",
+    "sentence": "Broken for 10 sessions. In the past year it broke 13 times; 13 of 13 got back to healthy within 40 sessions, typically taking 7.",
     "compact": "past 13 BROKEN \u00b7 median 7 sessions to HEALTHY \u00b7 13 of 13 within 40",
     "broken_median_sessions_to_healthy": 7,
     "broken_reclaimed_within_40": 13
@@ -2152,14 +2175,14 @@
    "role": "index",
    "cohort_id": 37,
    "single": false,
-   "state": "NONE",
-   "prev": "BROKEN",
+   "state": "EARLY",
+   "prev": "NONE",
    "days": 1,
-   "close": 272.44,
-   "pull": -0.0776,
-   "d20": -0.0304,
-   "d50": -0.1359,
-   "d200": -0.1846,
+   "close": 291.78,
+   "pull": -0.0025,
+   "d20": 0.0403,
+   "d50": -0.0704,
+   "d200": -0.1263,
    "stretch": "",
    "hist": {
     "n": 5,
@@ -2171,7 +2194,6 @@
    },
    "spark": {
     "close": [
-     340.35,
      343.83,
      344.59,
      347.37,
@@ -2210,10 +2232,10 @@
      279.53,
      276.58,
      270.98,
-     272.44
+     272.44,
+     291.78
     ],
     "ma20": [
-     339.204,
      339.2675,
      339.6935,
      340.154,
@@ -2252,10 +2274,10 @@
      287.262,
      285.529,
      283.5165,
-     280.971
+     280.971,
+     280.477
     ],
     "ma50": [
-     341.3344,
      341.7746,
      342.2694,
      342.6298,
@@ -2294,10 +2316,10 @@
      319.274,
      317.9504,
      316.6534,
-     315.2858
+     315.2858,
+     313.861
     ],
     "ma200": [
-     337.2335,
      337.3886,
      337.5692,
      337.8018,
@@ -2336,9 +2358,10 @@
      334.8329,
      334.615,
      334.3759,
-     334.1377
+     334.1377,
+     333.9432
     ],
-    "hi10": 295.35
+    "hi10": 292.52
    },
    "px_src": "close",
    "intraday": {
@@ -2350,93 +2373,102 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     273.785,
-     268.39,
-     270.18,
-     271.15,
-     271.47,
-     271.21,
-     270.8393,
-     272.5599,
-     272.44,
-     272.44,
-     272.44,
-     272.44,
-     272.44,
-     272.44
+     278.98,
+     280.04,
+     283.86,
+     284.99,
+     287.33,
+     288.175,
+     288.3262,
+     289.43,
+     288.73,
+     289.499,
+     289.1162,
+     288.52,
+     289.34,
+     291.47
     ],
-    "ref": 270.98
+    "ref": 272.44
    },
    "size": {
-    "atr": 11.2176,
-    "atr_pct": 0.04117,
+    "atr": 11.879,
+    "atr_pct": 0.04071,
     "stop_atr": 2.5,
-    "stop_dollars": 28.0439,
+    "stop_dollars": 29.6975,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 5,
-    "notional": 1362.2
+    "notional": 1458.9
    },
    "profile": {
     "vol20": 36.46,
     "atr_pct": 2.983,
-    "beta": 0.928,
-    "r2": 0.8312,
+    "beta": 0.953,
+    "r2": 0.8313,
     "block_label": "Mega-cap-internet",
     "block_kind": "cohort",
     "block_id": "37",
     "header": "",
     "named_near": "",
-    "line": "moves 36% vol  \u00b7  beta 0.93 to Mega-cap-internet  \u00b7  cohort explains 83%"
+    "line": "moves 36% vol  \u00b7  beta 0.95 to Mega-cap-internet  \u00b7  cohort explains 83%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "broken_below",
-      "price": 271.72200000000004,
-      "label": "BROKEN",
-      "state": "BROKEN",
-      "pct": -0.2635442666275023
+      "key": "ma20_at",
+      "price": 280.477,
+      "label": "MA20",
+      "state": "NONE",
+      "pct": -3.8738090342038567
      },
      {
-      "key": "ma20_at",
-      "price": 280.971,
-      "label": "MA20",
-      "state": "EARLY",
-      "pct": 3.131331669358395
+      "key": "ma50_at",
+      "price": 313.861,
+      "label": "MA50",
+      "state": "HEALTHY",
+      "pct": 7.567687984097615
+     },
+     {
+      "key": "broken_below",
+      "price": 269.1184,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -7.766673521146061
      }
     ],
-    "stressed_below": 280.5825,
-    "broken_below": 271.722,
+    "stressed_below": 277.894,
+    "broken_below": 269.1184,
     "reclaim_above": null,
-    "ma20_at": 280.971,
-    "ma50_at": 315.2858,
-    "stop_at": 244.396,
-    "line": "NEXT  \u00b7  BROKEN 271.72 (-0.3%)  \u00b7  MA20 280.97 (+3.1%) \u2192 EARLY"
+    "ma20_at": 280.477,
+    "ma50_at": 313.861,
+    "stop_at": 262.0825,
+    "line": "NEXT  \u00b7  MA20 280.48 (-3.9%) \u2192 NONE  \u00b7  MA50 313.86 (+7.6%) \u2192 HEALTHY  \u00b7  BROKEN 269.12 (-7.8%)"
    },
    "history": {
     "run_sessions": 1,
-    "state": "NONE",
-    "n": 8,
+    "state": "EARLY",
+    "n": 11,
     "thin": false,
-    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 36 percent of sessions here, in 18 episodes that typically lasted 2 sessions (longest 17). 13 of them ended with a close back above the 20-day; 3 slid on to broken.",
-    "compact": "past 18 below the 20-day \u00b7 median 2 sessions \u00b7 36% of the year \u00b7 reclaimed 13 \u00b7 broke 3"
+    "sentence": "Early for 1 sessions: above the 20-day, not yet above the 50-day. In the past year 11 early episodes resolved 5 times to healthy and 6 times back below the 20-day; conversions took about 3 sessions.",
+    "compact": "past 11 EARLY \u00b7 HEALTHY first 5 \u00b7 median 3 sessions",
+    "early_healthy_first": 5,
+    "early_median_sessions_to_healthy": 3
    },
    "last_transition": {
-    "date": "2026-11-27",
-    "from": "BROKEN",
-    "to": "NONE"
+    "date": "2026-11-30",
+    "from": "NONE",
+    "to": "EARLY"
    }
   },
   {
@@ -2444,26 +2476,25 @@
    "role": "member",
    "cohort_id": 37,
    "single": false,
-   "state": "STRESSED",
-   "prev": "BROKEN",
+   "state": "HEALTHY",
+   "prev": "STRESSED",
    "days": 1,
-   "close": 254.12,
-   "pull": -0.0509,
-   "d20": -0.0119,
-   "d50": -0.0039,
-   "d200": 0.0339,
+   "close": 258.74,
+   "pull": -0.0336,
+   "d20": 0.004,
+   "d50": 0.014,
+   "d200": 0.0517,
    "stretch": "",
    "hist": {
-    "n": 7,
-    "trough_vs_ma50": -0.0416,
-    "held": 0.1429,
+    "n": 8,
+    "trough_vs_ma50": -0.0283,
+    "held": 0.25,
     "broken_n": 7,
-    "broken_ret20": 0.0296,
+    "broken_ret20": 0.0483,
     "broken_deep": 0.0
    },
    "spark": {
     "close": [
-     251.52,
      251.4,
      256.29,
      259.92,
@@ -2502,10 +2533,10 @@
      255.39,
      252.29,
      244.43,
-     254.12
+     254.12,
+     258.74
     ],
     "ma20": [
-     252.011,
      251.642,
      251.2865,
      251.2525,
@@ -2544,10 +2575,10 @@
      257.4215,
      257.7365,
      257.696,
-     257.1875
+     257.1875,
+     257.704
     ],
     "ma50": [
-     256.1866,
      256.5438,
      256.9296,
      257.4276,
@@ -2586,10 +2617,10 @@
      255.032,
      255.069,
      255.1464,
-     255.1158
+     255.1158,
+     255.1744
     ],
     "ma200": [
-     241.218,
      241.3629,
      241.5071,
      241.6822,
@@ -2628,7 +2659,8 @@
      245.1506,
      245.3759,
      245.5938,
-     245.7811
+     245.7811,
+     246.0313
     ],
     "hi10": 267.74
    },
@@ -2642,103 +2674,111 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     248.7725,
-     250.04,
-     252.3,
-     254.08,
-     253.51,
-     254.02,
-     254.93,
-     254.8331,
-     254.12,
-     254.12,
-     254.12,
-     254.12,
-     254.12,
-     254.12
+     256.71,
+     256.665,
+     258.47,
+     256.96,
+     256.635,
+     257.28,
+     256.62,
+     257.31,
+     257.84,
+     257.81,
+     257.95,
+     257.39,
+     259.4,
+     260.48
     ],
-    "ref": 244.43
+    "ref": 254.12
    },
    "size": {
-    "atr": 10.8325,
-    "atr_pct": 0.04263,
+    "atr": 10.1918,
+    "atr_pct": 0.03939,
     "stop_atr": 2.5,
-    "stop_dollars": 27.0812,
+    "stop_dollars": 25.4794,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 5,
-    "notional": 1270.6
+    "notional": 1293.7
    },
    "profile": {
-    "vol20": 32.7,
+    "vol20": 32.8,
     "atr_pct": 2.866,
-    "beta": 0.748,
-    "r2": 0.4707,
+    "beta": 0.702,
+    "r2": 0.4522,
     "block_label": "Mega-cap-internet",
     "block_kind": "cohort",
     "block_id": "37",
     "header": "",
     "named_near": "",
-    "line": "moves 33% vol  \u00b7  beta 0.75 to Mega-cap-internet  \u00b7  cohort explains 47%"
+    "line": "moves 33% vol  \u00b7  beta 0.70 to Mega-cap-internet  \u00b7  cohort explains 45%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 257.0304,
-      "label": "NONE",
+      "key": "ma20_at",
+      "price": 257.704,
+      "label": "MA20",
       "state": "NONE",
-      "pct": 1.1452856917991472
+      "pct": -0.4004019479013632
      },
      {
-      "key": "ma20_at",
-      "price": 257.1875,
-      "label": "MA20",
-      "state": "HEALTHY",
-      "pct": 1.2071068786400074
+      "key": "stressed_below",
+      "price": 254.353,
+      "label": "STRESSED",
+      "state": "STRESSED",
+      "pct": -1.6955244647136158
      },
      {
       "key": "broken_below",
       "price": 246.32080000000002,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -3.0691012120258043
+      "pct": -4.799876323722652
+     },
+     {
+      "key": "stop_at",
+      "price": 233.2605,
+      "label": "stop",
+      "state": "BROKEN",
+      "pct": -9.847530339336785
      }
     ],
     "stressed_below": 254.353,
     "broken_below": 246.3208,
-    "reclaim_above": 257.0304,
-    "ma20_at": 257.1875,
-    "ma50_at": 255.1158,
-    "stop_at": 227.0387,
-    "line": "NEXT  \u00b7  NONE 257.03 (+1.1%)  \u00b7  MA20 257.19 (+1.2%) \u2192 HEALTHY  \u00b7  BROKEN 246.32 (-3.1%)"
+    "reclaim_above": null,
+    "ma20_at": 257.704,
+    "ma50_at": 255.1744,
+    "stop_at": 233.2605,
+    "line": "NEXT  \u00b7  MA20 257.70 (-0.4%) \u2192 NONE  \u00b7  STRESSED 254.35 (-1.7%)  \u00b7  BROKEN 246.32 (-4.8%)  \u00b7  stop 233.26 (-9.8%) \u2192 BROKEN"
    },
    "history": {
     "run_sessions": 1,
-    "state": "STRESSED",
-    "n": 6,
+    "state": "HEALTHY",
+    "n": 10,
     "thin": false,
-    "sentence": "Stressed for 1 sessions. In the past year it was stressed 6 times: 1 times it recovered to healthy and 2 times it fell to broken, usually resolving within 1 sessions. Hysteresis means it stays stressed until a close above 257.03.",
-    "compact": "past 6 STRESSED \u00b7 reclaimed 1 \u00b7 broke 2 \u00b7 median 1 sessions",
-    "stressed_reclaimed": 1,
-    "stressed_broke": 2,
-    "stressed_median_sessions": 1
+    "sentence": "Healthy for 1 sessions. Over the past year this name's healthy runs usually lasted about 4 sessions (half ended between 1 and 7.8; the longest was 29). This run is about usual.",
+    "compact": "run 1 \u00b7 typical 4 (IQR 1-7.8, longest 29, n=10)",
+    "healthy_median": 4,
+    "healthy_p25": 1,
+    "healthy_p75": 7.75,
+    "healthy_max": 29
    },
    "last_transition": {
-    "date": "2026-11-27",
-    "from": "BROKEN",
-    "to": "STRESSED"
+    "date": "2026-11-30",
+    "from": "STRESSED",
+    "to": "HEALTHY"
    }
   },
   {
@@ -2748,24 +2788,23 @@
    "single": false,
    "state": "HEALTHY",
    "prev": "HEALTHY",
-   "days": 3,
-   "close": 474.08,
-   "pull": 0.0003,
-   "d20": 0.029,
-   "d50": 0.0883,
-   "d200": 0.2322,
+   "days": 4,
+   "close": 466.52,
+   "pull": -0.0159,
+   "d20": 0.0111,
+   "d50": 0.0663,
+   "d200": 0.2109,
    "stretch": "",
    "hist": {
-    "n": 6,
-    "trough_vs_ma50": 0.0053,
-    "held": 0.5,
+    "n": 5,
+    "trough_vs_ma50": -0.0095,
+    "held": 0.4,
     "broken_n": 1,
     "broken_ret20": 0.024,
     "broken_deep": 0.0
    },
    "spark": {
     "close": [
-     403.04,
      402.98,
      402.6,
      413.08,
@@ -2804,10 +2843,10 @@
      449.04,
      473.935,
      469.24,
-     474.08
+     474.08,
+     466.52
     ],
     "ma20": [
-     401.2615,
      399.2075,
      397.495,
      397.9665,
@@ -2846,10 +2885,10 @@
      458.347,
      458.5675,
      459.8667,
-     460.7373
+     460.7373,
+     461.4047
     ],
     "ma50": [
-     408.8513,
      409.4821,
      410.0209,
      410.5477,
@@ -2888,10 +2927,10 @@
      430.4474,
      431.7982,
      433.7639,
-     435.6217
+     435.6217,
+     437.5077
     ],
     "ma200": [
-     364.1543,
      364.5429,
      364.9241,
      365.3071,
@@ -2930,9 +2969,10 @@
      383.4049,
      383.7285,
      384.219,
-     384.742
+     384.742,
+     385.2795
     ],
-    "hi10": 473.935
+    "hi10": 474.08
    },
    "px_src": "close",
    "intraday": {
@@ -2944,102 +2984,102 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     471.0,
-     470.53,
-     471.66,
-     470.1,
-     471.84,
-     474.295,
-     473.15,
-     474.08,
-     474.08,
-     474.08,
-     474.08,
-     474.08,
-     474.08,
-     474.08
+     473.675,
+     469.22,
+     469.96,
+     467.96,
+     464.0,
+     465.61,
+     466.28,
+     468.195,
+     468.28,
+     470.06,
+     469.39,
+     470.3,
+     472.05,
+     468.22
     ],
-    "ref": 469.24
+    "ref": 474.08
    },
    "size": {
-    "atr": 11.7613,
-    "atr_pct": 0.02481,
+    "atr": 12.0506,
+    "atr_pct": 0.02583,
     "stop_atr": 2.5,
-    "stop_dollars": 29.4032,
+    "stop_dollars": 30.1266,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
-    "shares": 5,
-    "notional": 2370.4
+    "shares": 4,
+    "notional": 1866.08
    },
    "profile": {
-    "vol20": 28.69,
-    "atr_pct": 2.517,
-    "beta": 1.192,
-    "r2": 0.634,
+    "vol20": 28.81,
+    "atr_pct": 2.535,
+    "beta": 1.195,
+    "r2": 0.6326,
     "block_label": "Pharma",
     "block_kind": "cohort",
     "block_id": "11",
     "header": "",
     "named_near": "",
-    "line": "moves 29% vol  \u00b7  beta 1.19 to Pharma  \u00b7  cohort explains 63%"
+    "line": "moves 29% vol  \u00b7  beta 1.20 to Pharma  \u00b7  cohort explains 63%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 460.73725,
+      "price": 461.40475,
       "label": "MA20",
       "state": "NONE",
-      "pct": -2.8144511474856526
+      "pct": -1.0964696047329192
      },
      {
       "key": "stressed_below",
-      "price": 450.23825,
+      "price": 450.376,
       "label": "STRESSED",
       "state": "STRESSED",
-      "pct": -5.029056277421528
+      "pct": -3.4605161622224156
      },
      {
       "key": "stop_at",
-      "price": 444.67674999999997,
+      "price": 436.39349999999996,
       "label": "stop",
       "state": "STRESSED",
-      "pct": -6.202170519743511
+      "pct": -6.45770813684301
      },
      {
       "key": "broken_below",
-      "price": 436.02020000000005,
+      "price": 436.1536,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -8.028138710766097
+      "pct": -6.509131441310123
      }
     ],
-    "stressed_below": 450.2382,
-    "broken_below": 436.0202,
+    "stressed_below": 450.376,
+    "broken_below": 436.1536,
     "reclaim_above": null,
-    "ma20_at": 460.7373,
-    "ma50_at": 435.6217,
-    "stop_at": 444.6767,
-    "line": "NEXT  \u00b7  MA20 460.74 (-2.8%) \u2192 NONE  \u00b7  STRESSED 450.24 (-5.0%)  \u00b7  stop 444.68 (-6.2%) \u2192 STRESSED  \u00b7  BROKEN 436.02 (-8.0%)"
+    "ma20_at": 461.4047,
+    "ma50_at": 437.5077,
+    "stop_at": 436.3935,
+    "line": "NEXT  \u00b7  MA20 461.40 (-1.1%) \u2192 NONE  \u00b7  STRESSED 450.38 (-3.5%)  \u00b7  stop 436.39 (-6.5%) \u2192 STRESSED  \u00b7  BROKEN 436.15 (-6.5%)"
    },
    "history": {
-    "run_sessions": 3,
+    "run_sessions": 4,
     "state": "HEALTHY",
     "n": 13,
     "thin": false,
-    "sentence": "Healthy for 3 sessions. Over the past year this name's healthy runs usually lasted about 4 sessions (half ended between 1 and 13; the longest was 37). This run is about usual.",
-    "compact": "run 3 \u00b7 typical 4 (IQR 1-13, longest 37, n=13)",
+    "sentence": "Healthy for 4 sessions. Over the past year this name's healthy runs usually lasted about 4 sessions (half ended between 1 and 13; the longest was 37). This run is about usual.",
+    "compact": "run 4 \u00b7 typical 4 (IQR 1-13, longest 37, n=13)",
     "healthy_median": 4,
     "healthy_p25": 1,
     "healthy_p75": 13,
@@ -3058,12 +3098,12 @@
    "single": false,
    "state": "NONE",
    "prev": "NONE",
-   "days": 2,
-   "close": 1392.38,
-   "pull": -0.0354,
-   "d20": -0.0052,
-   "d50": 0.0861,
-   "d200": 0.2398,
+   "days": 3,
+   "close": 1394.32,
+   "pull": -0.0341,
+   "d20": -0.0045,
+   "d50": 0.0836,
+   "d200": 0.2394,
    "stretch": "",
    "hist": {
     "n": 6,
@@ -3075,7 +3115,6 @@
    },
    "spark": {
     "close": [
-     1142.85,
      1143.12,
      1157.49,
      1188.72,
@@ -3114,10 +3153,10 @@
      1364.6,
      1407.59,
      1392.22,
-     1392.38
+     1392.38,
+     1394.32
     ],
     "ma20": [
-     1152.0535,
      1151.216,
      1150.904,
      1152.583,
@@ -3156,10 +3195,10 @@
      1383.9095,
      1388.1825,
      1394.4665,
-     1399.6625
+     1399.6625,
+     1400.5965
     ],
     "ma50": [
-     1177.6498,
      1176.7894,
      1175.7312,
      1174.9304,
@@ -3198,10 +3237,10 @@
      1266.9188,
      1271.4452,
      1276.8748,
-     1281.9628
+     1281.9628,
+     1286.7616
     ],
     "ma200": [
-     1073.4113,
      1073.8146,
      1074.2587,
      1074.8373,
@@ -3240,7 +3279,8 @@
      1117.9017,
      1119.4337,
      1121.2484,
-     1123.0845
+     1123.0845,
+     1124.9703
     ],
     "hi10": 1443.5
    },
@@ -3254,94 +3294,94 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     1399.15,
-     1384.61,
-     1391.855,
-     1388.19,
-     1391.52,
-     1395.335,
-     1393.92,
-     1392.715,
-     1392.38,
-     1392.38,
-     1392.38,
-     1392.38,
-     1392.38,
-     1392.38
+     1401.4133,
+     1396.22,
+     1387.18,
+     1385.08,
+     1380.875,
+     1379.37,
+     1384.31,
+     1387.745,
+     1388.4141,
+     1393.5,
+     1398.13,
+     1400.995,
+     1409.455,
+     1402.19
     ],
-    "ref": 1392.22
+    "ref": 1392.38
    },
    "size": {
-    "atr": 38.4068,
-    "atr_pct": 0.02758,
+    "atr": 36.2768,
+    "atr_pct": 0.02602,
     "stop_atr": 2.5,
-    "stop_dollars": 96.0169,
+    "stop_dollars": 90.6919,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 1,
-    "notional": 1392.38
+    "notional": 1394.32
    },
    "profile": {
     "vol20": 31.32,
     "atr_pct": 3.165,
-    "beta": 1.007,
-    "r2": 0.5187,
+    "beta": 0.999,
+    "r2": 0.5144,
     "block_label": "Pharma",
     "block_kind": "cohort",
     "block_id": "11",
     "header": "",
     "named_near": "",
-    "line": "moves 31% vol  \u00b7  beta 1.01 to Pharma  \u00b7  cohort explains 52%"
+    "line": "moves 31% vol  \u00b7  beta 1.00 to Pharma  \u00b7  cohort explains 51%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 1399.6625,
+      "price": 1400.5965,
       "label": "MA20",
       "state": "HEALTHY",
-      "pct": 0.5230253235467108
+      "pct": 0.4501477422686362
      },
      {
       "key": "stressed_below",
       "price": 1371.325,
       "label": "STRESSED",
       "state": "STRESSED",
-      "pct": -1.5121590370444915
+      "pct": -1.6491910034999058
      },
      {
       "key": "broken_below",
       "price": 1328.02,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -4.622301383243088
+      "pct": -4.755006024442022
      }
     ],
     "stressed_below": 1371.325,
     "broken_below": 1328.02,
     "reclaim_above": null,
-    "ma20_at": 1399.6625,
-    "ma50_at": 1281.9628,
-    "stop_at": 1296.363,
-    "line": "NEXT  \u00b7  MA20 1399.66 (+0.5%) \u2192 HEALTHY  \u00b7  STRESSED 1371.33 (-1.5%)  \u00b7  BROKEN 1328.02 (-4.6%)"
+    "ma20_at": 1400.5965,
+    "ma50_at": 1286.7616,
+    "stop_at": 1303.628,
+    "line": "NEXT  \u00b7  MA20 1400.60 (+0.5%) \u2192 HEALTHY  \u00b7  STRESSED 1371.33 (-1.6%)  \u00b7  BROKEN 1328.02 (-4.8%)"
    },
    "history": {
-    "run_sessions": 2,
+    "run_sessions": 3,
     "state": "NONE",
     "n": 13,
     "thin": false,
-    "sentence": "Below the 20-day for 2 sessions. In the past year it spent 28 percent of sessions here, in 19 episodes that typically lasted 2 sessions (longest 12). 15 of them ended with a close back above the 20-day; 3 slid on to broken.",
+    "sentence": "Below the 20-day for 3 sessions. In the past year it spent 28 percent of sessions here, in 19 episodes that typically lasted 2 sessions (longest 12). 15 of them ended with a close back above the 20-day; 3 slid on to broken.",
     "compact": "past 19 below the 20-day \u00b7 median 2 sessions \u00b7 28% of the year \u00b7 reclaimed 15 \u00b7 broke 3"
    },
    "last_transition": {
@@ -3353,16 +3393,16 @@
   {
    "name": "KEY",
    "role": "index",
-   "cohort_id": 3,
+   "cohort_id": 4,
    "single": false,
    "state": "NONE",
    "prev": "NONE",
-   "days": 3,
-   "close": 20.5,
-   "pull": -0.0447,
-   "d20": -0.0182,
-   "d50": -0.0049,
-   "d200": -0.0447,
+   "days": 4,
+   "close": 20.34,
+   "pull": -0.0522,
+   "d20": -0.0236,
+   "d50": -0.0123,
+   "d200": -0.0517,
    "stretch": "",
    "hist": {
     "n": 6,
@@ -3374,7 +3414,6 @@
    },
    "spark": {
     "close": [
-     20.08,
      20.18,
      20.14,
      19.83,
@@ -3413,10 +3452,10 @@
      19.82,
      19.97,
      20.22,
-     20.5
+     20.5,
+     20.34
     ],
     "ma20": [
-     21.0295,
      20.9275,
      20.8275,
      20.745,
@@ -3455,10 +3494,10 @@
      21.058,
      20.9885,
      20.9295,
-     20.8805
+     20.8805,
+     20.831
     ],
     "ma50": [
-     21.8696,
      21.8168,
      21.7674,
      21.72,
@@ -3497,10 +3536,10 @@
      20.6886,
      20.6464,
      20.6118,
-     20.6018
+     20.6018,
+     20.5928
     ],
     "ma200": [
-     21.6101,
      21.6082,
      21.6061,
      21.6029,
@@ -3539,7 +3578,8 @@
      21.5051,
      21.4882,
      21.473,
-     21.4594
+     21.4594,
+     21.4491
     ],
     "hi10": 21.46
    },
@@ -3553,87 +3593,87 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     20.545,
-     20.44,
-     20.48,
-     20.52,
-     20.5157,
-     20.5244,
+     20.435,
+     20.455,
+     20.375,
+     20.3599,
+     20.39,
+     20.4233,
      20.465,
-     20.5,
-     20.5,
-     20.5,
-     20.5,
-     20.5,
-     20.5,
-     20.5
+     20.475,
+     20.435,
+     20.44,
+     20.44,
+     20.46,
+     20.4058,
+     20.395
     ],
-    "ref": 20.22
+    "ref": 20.5
    },
    "size": {
-    "atr": 0.5071,
-    "atr_pct": 0.02473,
+    "atr": 0.4696,
+    "atr_pct": 0.02309,
     "stop_atr": 2.5,
-    "stop_dollars": 1.2677,
+    "stop_dollars": 1.1739,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
-    "shares": 118,
-    "notional": 2419.0
+    "shares": 127,
+    "notional": 2583.18
    },
    "profile": {
     "vol20": 21.43,
     "atr_pct": 1.995,
-    "beta": 0.988,
-    "r2": 0.7244,
+    "beta": 1.004,
+    "r2": 0.7296,
     "block_label": "Banks",
     "block_kind": "cohort",
-    "block_id": "3",
+    "block_id": "4",
     "header": "",
     "named_near": "",
-    "line": "moves 21% vol  \u00b7  beta 0.99 to Banks  \u00b7  cohort explains 72%"
+    "line": "moves 21% vol  \u00b7  beta 1.00 to Banks  \u00b7  cohort explains 73%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 20.8805,
+      "price": 20.831,
       "label": "MA20",
       "state": "HEALTHY",
-      "pct": 1.8560975609756225
+      "pct": 2.413962635201572
      },
      {
       "key": "broken_below",
       "price": 19.7432,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -3.6917073170731673
+      "pct": -2.934119960668624
      }
     ],
     "stressed_below": 20.387,
     "broken_below": 19.7432,
     "reclaim_above": null,
-    "ma20_at": 20.8805,
-    "ma50_at": 20.6018,
-    "stop_at": 19.2323,
-    "line": "NEXT  \u00b7  MA20 20.88 (+1.9%) \u2192 HEALTHY  \u00b7  BROKEN 19.74 (-3.7%)"
+    "ma20_at": 20.831,
+    "ma50_at": 20.5928,
+    "stop_at": 19.166,
+    "line": "NEXT  \u00b7  MA20 20.83 (+2.4%) \u2192 HEALTHY  \u00b7  BROKEN 19.74 (-2.9%)"
    },
    "history": {
-    "run_sessions": 3,
+    "run_sessions": 4,
     "state": "NONE",
     "n": 11,
     "thin": false,
-    "sentence": "Below the 20-day for 3 sessions. In the past year it spent 40 percent of sessions here, in 16 episodes that typically lasted 3 sessions (longest 31). 11 of them ended with a close back above the 20-day; 1 slid on to broken.",
+    "sentence": "Below the 20-day for 4 sessions. In the past year it spent 40 percent of sessions here, in 16 episodes that typically lasted 3 sessions (longest 31). 11 of them ended with a close back above the 20-day; 1 slid on to broken.",
     "compact": "past 16 below the 20-day \u00b7 median 3 sessions \u00b7 40% of the year \u00b7 reclaimed 11 \u00b7 broke 1"
    },
    "last_transition": {
@@ -3645,28 +3685,27 @@
   {
    "name": "JPM",
    "role": "tracker",
-   "cohort_id": 3,
+   "cohort_id": 4,
    "single": false,
    "state": "NONE",
-   "prev": "BROKEN",
-   "days": 1,
-   "close": 322.96,
-   "pull": -0.0671,
-   "d20": -0.0321,
-   "d50": -0.0369,
-   "d200": -0.0067,
+   "prev": "NONE",
+   "days": 2,
+   "close": 322.31,
+   "pull": -0.069,
+   "d20": -0.031,
+   "d50": -0.0373,
+   "d200": -0.0089,
    "stretch": "",
    "hist": {
-    "n": 3,
-    "trough_vs_ma50": -0.0926,
+    "n": 2,
+    "trough_vs_ma50": -0.0897,
     "held": 0.0,
     "broken_n": 1,
-    "broken_ret20": 0.04,
+    "broken_ret20": 0.0379,
     "broken_deep": 0.0
    },
    "spark": {
     "close": [
-     332.38,
      332.38,
      331.28,
      329.58,
@@ -3705,10 +3744,10 @@
      316.66,
      317.1,
      316.74,
-     322.96
+     322.96,
+     322.31
     ],
     "ma20": [
-     346.8,
      345.316,
      344.003,
      342.8915,
@@ -3747,10 +3786,10 @@
      336.5915,
      335.7225,
      334.788,
-     333.66
+     333.66,
+     332.629
     ],
     "ma50": [
-     352.5872,
      352.2368,
      351.8202,
      351.3218,
@@ -3789,10 +3828,10 @@
      337.3502,
      336.6808,
      335.973,
-     335.3294
+     335.3294,
+     334.8024
     ],
     "ma200": [
-     321.7053,
      321.7671,
      321.8512,
      321.9327,
@@ -3831,7 +3870,8 @@
      325.1948,
      325.1661,
      325.1411,
-     325.1334
+     325.1334,
+     325.1941
     ],
     "hi10": 346.19
    },
@@ -3845,55 +3885,55 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     322.795,
-     321.755,
-     323.23,
-     324.09,
-     324.14,
-     324.04,
-     323.36,
-     323.5,
-     322.96,
-     322.96,
-     322.96,
-     322.96,
-     322.96,
-     322.96
+     325.34,
+     325.59,
+     323.4,
+     323.475,
+     323.63,
+     324.13,
+     324.425,
+     324.5,
+     324.38,
+     324.22,
+     324.215,
+     324.48,
+     323.82,
+     323.86
     ],
-    "ref": 316.74
+    "ref": 322.96
    },
    "size": {
-    "atr": 7.6916,
-    "atr_pct": 0.02382,
+    "atr": 7.3808,
+    "atr_pct": 0.0229,
     "stop_atr": 2.5,
-    "stop_dollars": 19.2289,
+    "stop_dollars": 18.4521,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
-    "shares": 7,
-    "notional": 2260.72
+    "shares": 8,
+    "notional": 2578.48
    },
    "profile": {
     "vol20": 18.21,
     "atr_pct": 2.002,
-    "beta": 0.901,
-    "r2": 0.6624,
+    "beta": 0.897,
+    "r2": 0.6543,
     "block_label": "Banks",
     "block_kind": "cohort",
-    "block_id": "3",
+    "block_id": "4",
     "header": "",
     "named_near": "",
-    "line": "moves 18% vol  \u00b7  beta 0.90 to Banks  \u00b7  cohort explains 66%"
+    "line": "moves 18% vol  \u00b7  beta 0.90 to Banks  \u00b7  cohort explains 65%"
    },
    "next_moves": {
     "levels": [
@@ -3902,30 +3942,30 @@
       "price": 318.4948,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -1.382586078771364
+      "pct": -1.1837051286028966
      },
      {
       "key": "ma20_at",
-      "price": 333.65999999999997,
+      "price": 332.629,
       "label": "MA20",
       "state": "EARLY",
-      "pct": 3.3131037899430282
+      "pct": 3.201576122366667
      }
     ],
     "stressed_below": 328.8805,
     "broken_below": 318.4948,
     "reclaim_above": null,
-    "ma20_at": 333.66,
-    "ma50_at": 335.3294,
-    "stop_at": 303.731,
-    "line": "NEXT  \u00b7  BROKEN 318.49 (-1.4%)  \u00b7  MA20 333.66 (+3.3%) \u2192 EARLY"
+    "ma20_at": 332.629,
+    "ma50_at": 334.8024,
+    "stop_at": 303.858,
+    "line": "NEXT  \u00b7  BROKEN 318.49 (-1.2%)  \u00b7  MA20 332.63 (+3.2%) \u2192 EARLY"
    },
    "history": {
-    "run_sessions": 1,
+    "run_sessions": 2,
     "state": "NONE",
     "n": 8,
     "thin": false,
-    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 41 percent of sessions here, in 12 episodes that typically lasted 3.5 sessions (longest 22). 10 of them ended with a close back above the 20-day; 1 slid on to broken.",
+    "sentence": "Below the 20-day for 2 sessions. In the past year it spent 41 percent of sessions here, in 12 episodes that typically lasted 3.5 sessions (longest 22). 10 of them ended with a close back above the 20-day; 1 slid on to broken.",
     "compact": "past 12 below the 20-day \u00b7 median 3.5 sessions \u00b7 41% of the year \u00b7 reclaimed 10 \u00b7 broke 1"
    },
    "last_transition": {
@@ -3937,28 +3977,27 @@
   {
    "name": "NVDA",
    "role": "single",
-   "cohort_id": 23,
+   "cohort_id": 1,
    "single": true,
-   "state": "BROKEN",
+   "state": "NONE",
    "prev": "BROKEN",
-   "days": 3,
-   "close": 150.49,
-   "pull": -0.0945,
-   "d20": -0.1275,
-   "d50": -0.2611,
-   "d200": -0.2582,
+   "days": 1,
+   "close": 152.55,
+   "pull": -0.0757,
+   "d20": -0.099,
+   "d50": -0.2458,
+   "d200": -0.2473,
    "stretch": "",
    "hist": {
     "n": 11,
     "trough_vs_ma50": -0.004,
     "held": 0.4545,
     "broken_n": 14,
-    "broken_ret20": -0.0162,
+    "broken_ret20": -0.0096,
     "broken_deep": 0.2143
    },
    "spark": {
     "close": [
-     233.95,
      238.9,
      239.24,
      237.47,
@@ -3997,10 +4036,10 @@
      165.05,
      155.38,
      149.3,
-     150.49
+     150.49,
+     152.55
     ],
     "ma20": [
-     223.511,
      223.786,
      224.213,
      224.8885,
@@ -4039,10 +4078,10 @@
      181.457,
      178.9095,
      175.7815,
-     172.4775
+     172.4775,
+     169.319
     ],
     "ma50": [
-     217.7744,
      218.2782,
      218.9194,
      219.774,
@@ -4081,10 +4120,10 @@
      207.0004,
      206.0822,
      204.9464,
-     203.6544
+     203.6544,
+     202.2774
     ],
     "ma200": [
-     200.4263,
      200.7146,
      201.0205,
      201.362,
@@ -4123,9 +4162,10 @@
      203.3454,
      203.2436,
      203.0703,
-     202.8741
+     202.8741,
+     202.6763
     ],
-    "hi10": 166.19
+    "hi10": 165.05
    },
    "px_src": "close",
    "intraday": {
@@ -4137,95 +4177,93 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     147.695,
-     146.02,
-     147.56,
-     148.05,
-     148.735,
-     148.911,
-     148.7627,
-     150.0515,
-     150.49,
-     150.49,
-     150.49,
-     150.49,
-     150.49,
-     150.49
+     148.275,
+     148.79,
+     148.725,
+     149.99,
+     150.16,
+     151.3676,
+     151.89,
+     151.41,
+     151.1685,
+     150.7899,
+     150.969,
+     150.04,
+     151.105,
+     152.765
     ],
-    "ref": 149.3
+    "ref": 150.49
    },
    "size": {
-    "atr": 15.3529,
-    "atr_pct": 0.10202,
+    "atr": 14.6523,
+    "atr_pct": 0.09605,
     "stop_atr": 2.5,
-    "stop_dollars": 38.3821,
+    "stop_dollars": 36.6307,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
-    "shares": 3,
-    "notional": 451.47
+    "shares": 4,
+    "notional": 610.2
    },
    "profile": {
-    "vol20": 41.02,
-    "atr_pct": 3.247,
-    "beta": 0.472,
-    "r2": 0.3774,
-    "block_label": "cluster 23",
+    "vol20": 41.53,
+    "atr_pct": 3.254,
+    "beta": 0.979,
+    "r2": 0.4423,
+    "block_label": "Hardware",
     "block_kind": "cohort",
-    "block_id": "23",
-    "header": "no named cohort \u00b7 own story \u00b7 nearest cluster 23 explains 38%",
-    "named_near": "",
-    "line": "moves 41% vol  \u00b7  beta 0.47 to nearest cluster 23  \u00b7  explains 38%"
+    "block_id": "1",
+    "header": "nearest named cohort \u00b7 Hardware \u00b7 explains 44%",
+    "named_near": "Hardware",
+    "line": "moves 42% vol  \u00b7  beta 0.98 to Hardware  \u00b7  cohort explains 44%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 159.5424,
-      "label": "NONE",
-      "state": "NONE",
-      "pct": 6.015283407535366
+      "key": "broken_below",
+      "price": 151.846,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -0.46148803670927885
      },
      {
-      "key": "ma50_at",
-      "price": 203.65439999999998,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 35.32753006844307
+      "key": "ma20_at",
+      "price": 169.31900000000002,
+      "label": "MA20",
+      "state": "EARLY",
+      "pct": 10.99246148803672
      }
     ],
-    "stressed_below": 157.8805,
-    "broken_below": 152.8948,
-    "reclaim_above": 159.5424,
-    "ma20_at": 172.4775,
-    "ma50_at": 203.6544,
-    "stop_at": 112.1078,
-    "line": "NEXT  \u00b7  NONE 159.54 (+6.0%)  \u00b7  MA50 203.65 (+35.3%) \u2192 HEALTHY"
+    "stressed_below": 156.7975,
+    "broken_below": 151.846,
+    "reclaim_above": null,
+    "ma20_at": 169.319,
+    "ma50_at": 202.2774,
+    "stop_at": 115.9193,
+    "line": "NEXT  \u00b7  BROKEN 151.85 (-0.5%)  \u00b7  MA20 169.32 (+11.0%) \u2192 EARLY"
    },
    "history": {
-    "run_sessions": 3,
-    "state": "BROKEN",
-    "n": 11,
+    "run_sessions": 1,
+    "state": "NONE",
+    "n": 16,
     "thin": false,
-    "sentence": "Broken for 3 sessions. In the past year it broke 11 times; 11 of 11 got back to healthy within 40 sessions, typically taking 5.",
-    "compact": "past 11 BROKEN \u00b7 median 5 sessions to HEALTHY \u00b7 11 of 11 within 40",
-    "broken_median_sessions_to_healthy": 5,
-    "broken_reclaimed_within_40": 11
+    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 21 percent of sessions here, in 14 episodes that typically lasted 2 sessions (longest 11). 9 of them ended with a close back above the 20-day; 4 slid on to broken.",
+    "compact": "past 14 below the 20-day \u00b7 median 2 sessions \u00b7 21% of the year \u00b7 reclaimed 9 \u00b7 broke 4"
    },
    "last_transition": {
-    "date": "2026-11-24",
-    "from": "NONE",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "NONE"
    }
   },
   {
@@ -4233,26 +4271,25 @@
    "role": "single",
    "cohort_id": 1,
    "single": true,
-   "state": "BROKEN",
+   "state": "NONE",
    "prev": "BROKEN",
-   "days": 3,
-   "close": 646.95,
-   "pull": -0.1897,
-   "d20": -0.129,
-   "d50": -0.2775,
-   "d200": -0.1668,
+   "days": 1,
+   "close": 690.46,
+   "pull": -0.1129,
+   "d20": -0.0521,
+   "d50": -0.2232,
+   "d200": -0.1121,
    "stretch": "",
    "hist": {
     "n": 12,
     "trough_vs_ma50": -0.0221,
     "held": 0.4167,
-    "broken_n": 14,
-    "broken_ret20": 0.0434,
-    "broken_deep": 0.5
+    "broken_n": 13,
+    "broken_ret20": 0.0596,
+    "broken_deep": 0.5385
    },
    "spark": {
     "close": [
-     1074.89,
      1063.96,
      1045.56,
      1088.0,
@@ -4291,10 +4328,10 @@
      707.7,
      629.79,
      601.25,
-     646.95
+     646.95,
+     690.46
     ],
     "ma20": [
-     1019.165,
      1025.0015,
      1027.37,
      1029.635,
@@ -4333,10 +4370,10 @@
      786.649,
      776.849,
      761.9005,
-     742.8015
+     742.8015,
+     728.4355
     ],
     "ma50": [
-     954.3521,
      956.0457,
      958.9059,
      961.8131,
@@ -4375,10 +4412,10 @@
      912.264,
      907.9374,
      901.9812,
-     895.4752
+     895.4752,
+     888.8642
     ],
     "ma200": [
-     677.4273,
      681.6143,
      685.7715,
      689.8717,
@@ -4417,9 +4454,10 @@
      772.5427,
      774.1077,
      775.3392,
-     776.4792
+     776.4792,
+     777.6622
     ],
-    "hi10": 798.44
+    "hi10": 778.31
    },
    "px_src": "close",
    "intraday": {
@@ -4431,37 +4469,37 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     618.4583,
-     613.74,
-     630.3901,
-     639.12,
-     640.91,
-     638.7,
-     636.168,
-     648.2715,
-     646.95,
-     646.95,
-     646.95,
-     646.95,
-     646.95,
-     646.95
+     690.0,
+     684.44,
+     682.6701,
+     689.05,
+     688.6504,
+     693.19,
+     698.13,
+     699.82,
+     697.83,
+     700.01,
+     702.15,
+     698.04,
+     696.92,
+     696.94
     ],
-    "ref": 601.25
+    "ref": 646.95
    },
    "size": {
-    "atr": 69.8992,
-    "atr_pct": 0.10804,
+    "atr": 70.0033,
+    "atr_pct": 0.10139,
     "stop_atr": 2.5,
-    "stop_dollars": 174.7479,
+    "stop_dollars": 175.0083,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
@@ -4472,54 +4510,52 @@
    "profile": {
     "vol20": 58.67,
     "atr_pct": 6.321,
-    "beta": 1.68,
-    "r2": 0.7205,
+    "beta": 1.648,
+    "r2": 0.7294,
     "block_label": "Hardware",
     "block_kind": "cohort",
     "block_id": "1",
-    "header": "nearest named cohort \u00b7 Hardware \u00b7 explains 72%",
+    "header": "nearest named cohort \u00b7 Hardware \u00b7 explains 73%",
     "named_near": "Hardware",
-    "line": "moves 59% vol  \u00b7  beta 1.68 to Hardware  \u00b7  cohort explains 72%"
+    "line": "moves 59% vol  \u00b7  beta 1.65 to Hardware  \u00b7  cohort explains 73%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 742.5492,
-      "label": "NONE",
-      "state": "NONE",
-      "pct": 14.776907025272434
+      "key": "broken_below",
+      "price": 677.1297,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -1.9306404426034929
      },
      {
-      "key": "ma50_at",
-      "price": 895.4752000000001,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 38.414900687842966
+      "key": "ma20_at",
+      "price": 728.4354999999999,
+      "label": "MA20",
+      "state": "EARLY",
+      "pct": 5.500028966196435
      }
     ],
-    "stressed_below": 734.5648,
-    "broken_below": 694.6428,
-    "reclaim_above": 742.5492,
-    "ma20_at": 742.8015,
-    "ma50_at": 895.4752,
-    "stop_at": 472.202,
-    "line": "NEXT  \u00b7  NONE 742.55 (+14.8%)  \u00b7  MA50 895.48 (+38.4%) \u2192 HEALTHY"
+    "stressed_below": 716.0452,
+    "broken_below": 677.1297,
+    "reclaim_above": null,
+    "ma20_at": 728.4355,
+    "ma50_at": 888.8642,
+    "stop_at": 515.4518,
+    "line": "NEXT  \u00b7  BROKEN 677.13 (-1.9%)  \u00b7  MA20 728.44 (+5.5%) \u2192 EARLY"
    },
    "history": {
-    "run_sessions": 3,
-    "state": "BROKEN",
-    "n": 12,
+    "run_sessions": 1,
+    "state": "NONE",
+    "n": 14,
     "thin": false,
-    "sentence": "Broken for 3 sessions. In the past year it broke 12 times; 12 of 12 got back to healthy within 40 sessions, typically taking 4.5.",
-    "compact": "past 12 BROKEN \u00b7 median 4.5 sessions to HEALTHY \u00b7 12 of 12 within 40",
-    "broken_median_sessions_to_healthy": 4.5,
-    "broken_reclaimed_within_40": 12
+    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 9 percent of sessions here, in 7 episodes that typically lasted 2 sessions (longest 6). 4 of them ended with a close back above the 20-day; 3 slid on to broken.",
+    "compact": "past 7 below the 20-day \u00b7 median 2 sessions \u00b7 9% of the year \u00b7 reclaimed 4 \u00b7 broke 3"
    },
    "last_transition": {
-    "date": "2026-11-24",
-    "from": "NONE",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "NONE"
    }
   },
   {
@@ -4529,12 +4565,12 @@
    "single": true,
    "state": "BROKEN",
    "prev": "BROKEN",
-   "days": 10,
-   "close": 424.54,
-   "pull": -0.2747,
-   "d20": -0.1322,
-   "d50": -0.2258,
-   "d200": -0.0194,
+   "days": 11,
+   "close": 427.78,
+   "pull": -0.199,
+   "d20": -0.1127,
+   "d50": -0.2164,
+   "d200": -0.0144,
    "stretch": "",
    "hist": {
     "n": 21,
@@ -4546,7 +4582,6 @@
    },
    "spark": {
     "close": [
-     633.91,
      631.75,
      649.42,
      645.86,
@@ -4585,10 +4620,10 @@
      453.46,
      413.27,
      406.03,
-     424.54
+     424.54,
+     427.78
     ],
     "ma20": [
-     557.6018,
      566.4892,
      574.1983,
      581.3822,
@@ -4627,10 +4662,10 @@
      509.081,
      505.19,
      497.8405,
-     489.22
+     489.22,
+     482.126
     ],
     "ma50": [
-     511.6495,
      513.5339,
      515.7299,
      518.8193,
@@ -4669,10 +4704,10 @@
      553.0976,
      552.2986,
      550.48,
-     548.3506
+     548.3506,
+     545.9396
     ],
     "ma200": [
-     372.5918,
      374.7235,
      376.8364,
      379.0929,
@@ -4711,9 +4746,10 @@
      429.786,
      431.0111,
      431.9974,
-     432.9597
+     432.9597,
+     434.0145
     ],
-    "hi10": 585.3
+    "hi10": 534.06
    },
    "px_src": "close",
    "intraday": {
@@ -4725,87 +4761,87 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     411.435,
-     400.36,
-     413.455,
-     416.72,
-     417.24,
-     417.1243,
-     414.67,
-     423.145,
-     424.54,
-     424.54,
-     424.54,
-     424.54,
-     424.54,
-     424.54
+     433.25,
+     432.795,
+     428.13,
+     432.3488,
+     431.72,
+     433.4,
+     433.33,
+     434.089,
+     432.265,
+     430.83,
+     432.015,
+     429.11,
+     432.64,
+     431.63
     ],
-    "ref": 406.03
+    "ref": 424.54
    },
    "size": {
-    "atr": 50.5298,
-    "atr_pct": 0.11902,
+    "atr": 46.7183,
+    "atr_pct": 0.10921,
     "stop_atr": 2.5,
-    "stop_dollars": 126.3244,
+    "stop_dollars": 116.7959,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 1,
-    "notional": 424.54
+    "notional": 427.78
    },
    "profile": {
     "vol20": 58.59,
-    "atr_pct": 6.153,
-    "beta": 1.542,
+    "atr_pct": 6.26,
+    "beta": 1.505,
     "r2": 0.7037,
     "block_label": "Hardware",
     "block_kind": "cohort",
     "block_id": "1",
     "header": "nearest named cohort \u00b7 Hardware \u00b7 explains 70%",
     "named_near": "Hardware",
-    "line": "moves 59% vol  \u00b7  beta 1.54 to Hardware  \u00b7  cohort explains 70%"
+    "line": "moves 59% vol  \u00b7  beta 1.50 to Hardware  \u00b7  cohort explains 70%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "ma50_at",
-      "price": 548.3506,
-      "label": "MA50",
-      "state": "STRESSED",
-      "pct": 29.163471051019908
+      "key": "reclaim_above",
+      "price": 512.6976,
+      "label": "EARLY",
+      "state": "EARLY",
+      "pct": 19.85076441161344
      },
      {
-      "key": "reclaim_above",
-      "price": 561.8879999999999,
-      "label": "HEALTHY",
+      "key": "ma50_at",
+      "price": 545.9396,
+      "label": "MA50",
       "state": "HEALTHY",
-      "pct": 32.352192961793925
+      "pct": 27.62158118659126
      }
     ],
-    "stressed_below": 556.035,
-    "broken_below": 538.476,
-    "reclaim_above": 561.888,
-    "ma20_at": 489.22,
-    "ma50_at": 548.3506,
-    "stop_at": 298.2155,
-    "line": "NEXT  \u00b7  MA50 548.35 (+29.2%) \u2192 STRESSED  \u00b7  HEALTHY 561.89 (+32.4%)"
+    "stressed_below": 507.357,
+    "broken_below": 491.3352,
+    "reclaim_above": 512.6976,
+    "ma20_at": 482.126,
+    "ma50_at": 545.9396,
+    "stop_at": 310.9842,
+    "line": "NEXT  \u00b7  EARLY 512.70 (+19.9%)  \u00b7  MA50 545.94 (+27.6%) \u2192 HEALTHY"
    },
    "history": {
-    "run_sessions": 10,
+    "run_sessions": 11,
     "state": "BROKEN",
     "n": 20,
     "thin": false,
-    "sentence": "Broken for 10 sessions. In the past year it broke 20 times; 20 of 20 got back to healthy within 40 sessions, typically taking 6.5.",
+    "sentence": "Broken for 11 sessions. In the past year it broke 20 times; 20 of 20 got back to healthy within 40 sessions, typically taking 6.5.",
     "compact": "past 20 BROKEN \u00b7 median 6.5 sessions to HEALTHY \u00b7 20 of 20 within 40",
     "broken_median_sessions_to_healthy": 6.5,
     "broken_reclaimed_within_40": 20
@@ -4819,16 +4855,16 @@
   {
    "name": "META",
    "role": "single",
-   "cohort_id": 65,
+   "cohort_id": 107,
    "single": true,
    "state": "EARLY",
-   "prev": "NONE",
-   "days": 1,
-   "close": 628.96,
-   "pull": -0.0198,
-   "d20": 0.0223,
-   "d50": -0.0646,
-   "d200": 0.0023,
+   "prev": "EARLY",
+   "days": 2,
+   "close": 633.47,
+   "pull": -0.0128,
+   "d20": 0.0292,
+   "d50": -0.0564,
+   "d200": 0.0098,
    "stretch": "",
    "hist": {
     "n": 5,
@@ -4840,7 +4876,6 @@
    },
    "spark": {
     "close": [
-     728.08,
      741.9,
      738.88,
      721.31,
@@ -4879,10 +4914,10 @@
      597.6,
      589.82,
      609.89,
-     628.96
+     628.96,
+     633.47
     ],
     "ma20": [
-     690.0475,
      695.9175,
      702.174,
      708.444,
@@ -4921,10 +4956,10 @@
      618.5645,
      616.9165,
      615.398,
-     615.268
+     615.268,
+     615.49
     ],
     "ma50": [
-     622.5998,
      625.0394,
      627.9736,
      630.8738,
@@ -4963,10 +4998,10 @@
      676.6533,
      675.2933,
      673.6849,
-     672.4165
+     672.4165,
+     671.3495
     ],
     "ma200": [
-     627.9796,
      628.3825,
      628.8062,
      629.2531,
@@ -5005,7 +5040,8 @@
      628.5918,
      628.2725,
      627.8355,
-     627.5314
+     627.5314,
+     627.3327
     ],
     "hi10": 641.69
    },
@@ -5019,94 +5055,94 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     625.58,
-     623.17,
-     632.87,
-     632.835,
-     630.7,
-     628.61,
-     627.61,
-     629.67,
-     628.96,
-     628.96,
-     628.96,
-     628.96,
-     628.96,
-     628.96
+     634.99,
+     628.45,
+     628.4221,
+     625.36,
+     627.9232,
+     630.09,
+     630.8879,
+     633.53,
+     633.46,
+     633.13,
+     632.32,
+     630.81,
+     634.04,
+     635.83
     ],
-    "ref": 609.89
+    "ref": 628.96
    },
    "size": {
-    "atr": 24.7582,
-    "atr_pct": 0.03936,
+    "atr": 23.5404,
+    "atr_pct": 0.03716,
     "stop_atr": 2.5,
-    "stop_dollars": 61.8955,
+    "stop_dollars": 58.8509,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 2,
-    "notional": 1257.92
+    "notional": 1266.94
    },
    "profile": {
     "vol20": 45.13,
     "atr_pct": 3.783,
-    "beta": 0.623,
-    "r2": 0.1665,
-    "block_label": "cluster 25",
+    "beta": 0.577,
+    "r2": 0.1536,
+    "block_label": "cluster 22",
     "block_kind": "nearest",
-    "block_id": "25",
-    "header": "no named cohort \u00b7 own story \u00b7 nearest cluster 25 explains 17%",
+    "block_id": "22",
+    "header": "no named cohort \u00b7 own story \u00b7 nearest cluster 22 explains 15%",
     "named_near": "",
-    "line": "moves 45% vol  \u00b7  beta 0.62 to nearest cluster 25  \u00b7  explains 17%"
+    "line": "moves 45% vol  \u00b7  beta 0.58 to nearest cluster 22  \u00b7  explains 15%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 615.268,
+      "price": 615.49,
       "label": "MA20",
       "state": "NONE",
-      "pct": -2.1769269905876354
+      "pct": -2.838334885629945
+     },
+     {
+      "key": "ma50_at",
+      "price": 671.3494999999999,
+      "label": "MA50",
+      "state": "HEALTHY",
+      "pct": 5.979683331491614
      },
      {
       "key": "broken_below",
       "price": 590.3548000000001,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -6.137941999491215
-     },
-     {
-      "key": "ma50_at",
-      "price": 672.4164999999999,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 6.909262910200953
+      "pct": -6.806194452775971
      }
     ],
     "stressed_below": 609.6055,
     "broken_below": 590.3548,
     "reclaim_above": null,
-    "ma20_at": 615.268,
-    "ma50_at": 672.4165,
-    "stop_at": 567.0645,
-    "line": "NEXT  \u00b7  MA20 615.27 (-2.2%) \u2192 NONE  \u00b7  BROKEN 590.35 (-6.1%)  \u00b7  MA50 672.42 (+6.9%) \u2192 HEALTHY"
+    "ma20_at": 615.49,
+    "ma50_at": 671.3495,
+    "stop_at": 574.619,
+    "line": "NEXT  \u00b7  MA20 615.49 (-2.8%) \u2192 NONE  \u00b7  MA50 671.35 (+6.0%) \u2192 HEALTHY  \u00b7  BROKEN 590.35 (-6.8%)"
    },
    "history": {
-    "run_sessions": 1,
+    "run_sessions": 2,
     "state": "EARLY",
     "n": 8,
     "thin": false,
-    "sentence": "Early for 1 sessions: above the 20-day, not yet above the 50-day. In the past year 8 early episodes resolved 5 times to healthy and 3 times back below the 20-day; conversions took about 2.5 sessions.",
+    "sentence": "Early for 2 sessions: above the 20-day, not yet above the 50-day. In the past year 8 early episodes resolved 5 times to healthy and 3 times back below the 20-day; conversions took about 2.5 sessions.",
     "compact": "past 8 EARLY \u00b7 HEALTHY first 5 \u00b7 median 2.5 sessions",
     "early_healthy_first": 5,
     "early_median_sessions_to_healthy": 2.5
@@ -5122,26 +5158,25 @@
    "role": "single",
    "cohort_id": 42,
    "single": true,
-   "state": "BROKEN",
+   "state": "NONE",
    "prev": "BROKEN",
-   "days": 3,
-   "close": 122.65,
-   "pull": -0.0882,
-   "d20": -0.044,
-   "d50": -0.1213,
-   "d200": -0.1866,
+   "days": 1,
+   "close": 126.87,
+   "pull": -0.0462,
+   "d20": -0.004,
+   "d50": -0.0883,
+   "d200": -0.1576,
    "stretch": "",
    "hist": {
     "n": 15,
     "trough_vs_ma50": -0.1257,
     "held": 0.0,
     "broken_n": 17,
-    "broken_ret20": -0.0354,
+    "broken_ret20": -0.0296,
     "broken_deep": 0.1765
    },
    "spark": {
     "close": [
-     140.02,
      144.89,
      160.5,
      166.72,
@@ -5180,10 +5215,10 @@
      123.87,
      120.72,
      121.32,
-     122.65
+     122.65,
+     126.87
     ],
     "ma20": [
-     142.558,
      142.348,
      142.1275,
      142.5665,
@@ -5222,10 +5257,10 @@
      131.5485,
      130.6555,
      129.3585,
-     128.2885
+     128.2885,
+     127.3735
     ],
     "ma50": [
-     143.8918,
      143.3126,
      142.9428,
      143.0112,
@@ -5264,10 +5299,10 @@
      140.7146,
      140.3774,
      139.9612,
-     139.5798
+     139.5798,
+     139.1616
     ],
     "ma200": [
-     155.0543,
      154.9132,
      154.7704,
      154.7731,
@@ -5306,9 +5341,10 @@
      151.2743,
      151.1455,
      150.9842,
-     150.7928
+     150.7928,
+     150.6053
     ],
-    "hi10": 134.51
+    "hi10": 133.01
    },
    "px_src": "close",
    "intraday": {
@@ -5320,95 +5356,93 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     122.91,
-     120.94,
-     122.0,
-     122.03,
-     122.49,
-     122.57,
-     122.2,
-     122.3992,
-     122.65,
-     122.65,
-     122.65,
-     122.65,
-     122.65,
-     122.65
+     125.545,
+     126.552,
+     125.3,
+     125.39,
+     125.7848,
+     126.175,
+     125.93,
+     125.725,
+     125.91,
+     125.67,
+     125.57,
+     125.425,
+     125.735,
+     126.68
     ],
-    "ref": 121.32
+    "ref": 122.65
    },
    "size": {
-    "atr": 6.4191,
-    "atr_pct": 0.05234,
+    "atr": 6.0334,
+    "atr_pct": 0.04756,
     "stop_atr": 2.5,
-    "stop_dollars": 16.0478,
+    "stop_dollars": 15.0835,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 9,
-    "notional": 1103.85
+    "notional": 1141.83
    },
    "profile": {
-    "vol20": 53.03,
+    "vol20": 53.18,
     "atr_pct": 4.555,
-    "beta": 0.984,
-    "r2": 0.8051,
+    "beta": 0.99,
+    "r2": 0.8029,
     "block_label": "cluster 42",
     "block_kind": "cohort",
     "block_id": "42",
-    "header": "no named cohort \u00b7 nearest cluster 42 explains 81%",
+    "header": "no named cohort \u00b7 nearest cluster 42 explains 80%",
     "named_near": "",
-    "line": "moves 53% vol  \u00b7  beta 0.98 to nearest cluster 42  \u00b7  explains 81%"
+    "line": "moves 53% vol  \u00b7  beta 0.99 to nearest cluster 42  \u00b7  explains 80%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 129.12959999999998,
-      "label": "EARLY",
+      "key": "ma20_at",
+      "price": 127.37349999999999,
+      "label": "MA20",
       "state": "EARLY",
-      "pct": 5.2830004076640735
+      "pct": 0.3968629305588278
      },
      {
-      "key": "ma50_at",
-      "price": 139.5798,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 13.803342845495315
+      "key": "broken_below",
+      "price": 122.36919999999999,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -3.5475683770789135
      }
     ],
-    "stressed_below": 127.7845,
-    "broken_below": 123.7492,
-    "reclaim_above": 129.1296,
-    "ma20_at": 128.2885,
-    "ma50_at": 139.5798,
-    "stop_at": 106.6022,
-    "line": "NEXT  \u00b7  EARLY 129.13 (+5.3%)  \u00b7  MA50 139.58 (+13.8%) \u2192 HEALTHY"
+    "stressed_below": 126.3595,
+    "broken_below": 122.3692,
+    "reclaim_above": null,
+    "ma20_at": 127.3735,
+    "ma50_at": 139.1616,
+    "stop_at": 111.7865,
+    "line": "NEXT  \u00b7  MA20 127.37 (+0.4%) \u2192 EARLY  \u00b7  BROKEN 122.37 (-3.5%)"
    },
    "history": {
-    "run_sessions": 3,
-    "state": "BROKEN",
-    "n": 15,
+    "run_sessions": 1,
+    "state": "NONE",
+    "n": 13,
     "thin": false,
-    "sentence": "Broken for 3 sessions. In the past year it broke 15 times; 15 of 15 got back to healthy within 40 sessions, typically taking 10.",
-    "compact": "past 15 BROKEN \u00b7 median 10 sessions to HEALTHY \u00b7 15 of 15 within 40",
-    "broken_median_sessions_to_healthy": 10,
-    "broken_reclaimed_within_40": 15
+    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 29 percent of sessions here, in 17 episodes that typically lasted 2 sessions (longest 11). 10 of them ended with a close back above the 20-day; 5 slid on to broken.",
+    "compact": "past 17 below the 20-day \u00b7 median 2 sessions \u00b7 29% of the year \u00b7 reclaimed 10 \u00b7 broke 5"
    },
    "last_transition": {
-    "date": "2026-11-24",
-    "from": "NONE",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "NONE"
    }
   },
   {
@@ -5416,14 +5450,14 @@
    "role": "index",
    "cohort_id": 901,
    "single": false,
-   "state": "BROKEN",
+   "state": "NONE",
    "prev": "BROKEN",
-   "days": 6,
-   "close": 178.71,
-   "pull": -0.1475,
-   "d20": -0.1008,
-   "d50": -0.1857,
-   "d200": -0.3412,
+   "days": 1,
+   "close": 187.74,
+   "pull": -0.0709,
+   "d20": -0.0391,
+   "d50": -0.1396,
+   "d200": -0.307,
    "stretch": "",
    "hist": {
     "n": 10,
@@ -5435,7 +5469,6 @@
    },
    "spark": {
     "close": [
-     252.18,
      253.62,
      253.14,
      246.49,
@@ -5474,10 +5507,10 @@
      186.35,
      173.82,
      173.37,
-     178.71
+     178.71,
+     187.74
     ],
     "ma20": [
-     252.1025,
      251.27,
      249.9245,
      248.04,
@@ -5516,10 +5549,10 @@
      204.6355,
      203.964,
      202.227,
-     198.7485
+     198.7485,
+     195.388
     ],
     "ma50": [
-     261.8044,
      260.7672,
      260.0324,
      259.3432,
@@ -5558,10 +5591,10 @@
      223.0156,
      221.9948,
      220.779,
-     219.4582
+     219.4582,
+     218.2026
     ],
     "ma200": [
-     264.1588,
      264.611,
      265.0759,
      265.5924,
@@ -5600,9 +5633,10 @@
      271.5685,
      271.5224,
      271.3815,
-     271.2502
+     271.2502,
+     270.9012
     ],
-    "hi10": 209.64
+    "hi10": 202.07
    },
    "px_src": "close",
    "intraday": {
@@ -5614,95 +5648,93 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     177.1,
-     174.17,
-     176.745,
-     177.18,
-     177.25,
-     177.6695,
-     176.6099,
-     179.0616,
-     178.71,
-     178.71,
-     178.71,
-     178.71,
-     178.71,
-     178.71
+     186.47,
+     188.515,
+     185.979,
+     186.75,
+     186.955,
+     188.575,
+     187.78,
+     186.83,
+     186.32,
+     186.209,
+     186.16,
+     185.7,
+     186.99,
+     188.13
     ],
-    "ref": 173.37
+    "ref": 178.71
    },
    "size": {
-    "atr": 17.236,
-    "atr_pct": 0.09645,
+    "atr": 16.561,
+    "atr_pct": 0.08821,
     "stop_atr": 2.5,
-    "stop_dollars": 43.0899,
+    "stop_dollars": 41.4024,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 3,
-    "notional": 536.13
+    "notional": 563.22
    },
    "profile": {
-    "vol20": 65.92,
+    "vol20": 67.35,
     "atr_pct": 6.161,
-    "beta": 1.273,
-    "r2": 0.5344,
+    "beta": 1.276,
+    "r2": 0.5298,
     "block_label": "Data-center cooling",
     "block_kind": "cohort",
     "block_id": "901",
     "header": "",
     "named_near": "",
-    "line": "moves 66% vol  \u00b7  beta 1.27 to Data-center cooling  \u00b7  cohort explains 53%"
+    "line": "moves 67% vol  \u00b7  beta 1.28 to Data-center cooling  \u00b7  cohort explains 53%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 201.25439999999998,
-      "label": "EARLY",
-      "state": "EARLY",
-      "pct": 12.615074702031205
+      "key": "broken_below",
+      "price": 185.9044,
+      "label": "BROKEN",
+      "state": "BROKEN",
+      "pct": -0.9777351656546251
      },
      {
-      "key": "ma50_at",
-      "price": 219.4582,
-      "label": "MA50",
-      "state": "HEALTHY",
-      "pct": 22.801298192602548
+      "key": "ma20_at",
+      "price": 195.388,
+      "label": "MA20",
+      "state": "EARLY",
+      "pct": 4.073718973047824
      }
     ],
-    "stressed_below": 199.158,
-    "broken_below": 192.8688,
-    "reclaim_above": 201.2544,
-    "ma20_at": 198.7485,
-    "ma50_at": 219.4582,
-    "stop_at": 135.62,
-    "line": "NEXT  \u00b7  EARLY 201.25 (+12.6%)  \u00b7  MA50 219.46 (+22.8%) \u2192 HEALTHY"
+    "stressed_below": 191.9665,
+    "broken_below": 185.9044,
+    "reclaim_above": null,
+    "ma20_at": 195.388,
+    "ma50_at": 218.2026,
+    "stop_at": 146.3375,
+    "line": "NEXT  \u00b7  BROKEN 185.90 (-1.0%)  \u00b7  MA20 195.39 (+4.1%) \u2192 EARLY"
    },
    "history": {
-    "run_sessions": 6,
-    "state": "BROKEN",
+    "run_sessions": 1,
+    "state": "NONE",
     "n": 14,
     "thin": false,
-    "sentence": "Broken for 6 sessions. In the past year it broke 14 times; 11 of 14 got back to healthy within 40 sessions, typically taking 13. The other 3 did not.",
-    "compact": "past 14 BROKEN \u00b7 median 13 sessions to HEALTHY \u00b7 11 of 14 within 40",
-    "broken_median_sessions_to_healthy": 13,
-    "broken_reclaimed_within_40": 11
+    "sentence": "Below the 20-day for 1 sessions. In the past year it spent 13 percent of sessions here, in 11 episodes that typically lasted 2 sessions (longest 7). 4 of them ended with a close back above the 20-day; 5 slid on to broken.",
+    "compact": "past 11 below the 20-day \u00b7 median 2 sessions \u00b7 13% of the year \u00b7 reclaimed 4 \u00b7 broke 5"
    },
    "last_transition": {
-    "date": "2026-11-19",
-    "from": "NONE",
-    "to": "BROKEN"
+    "date": "2026-11-30",
+    "from": "BROKEN",
+    "to": "NONE"
    }
   },
   {
@@ -5710,15 +5742,15 @@
    "role": "amplifier",
    "cohort_id": 901,
    "single": false,
-   "state": "STRESSED",
+   "state": "HEALTHY",
    "prev": "STRESSED",
-   "days": 3,
-   "close": 75.9,
-   "pull": -0.0542,
-   "d20": 0.0521,
-   "d50": -0.0131,
-   "d200": -0.2078,
-   "stretch": "",
+   "days": 1,
+   "close": 79.85,
+   "pull": -0.005,
+   "d20": 0.1064,
+   "d50": 0.0384,
+   "d200": -0.1654,
+   "stretch": "S2",
    "hist": {
     "n": 12,
     "trough_vs_ma50": -0.0195,
@@ -5729,7 +5761,6 @@
    },
    "spark": {
     "close": [
-     83.27,
      84.35,
      88.07,
      87.13,
@@ -5768,10 +5799,10 @@
      80.16,
      75.05,
      75.73,
-     75.9
+     75.9,
+     79.85
     ],
     "ma20": [
-     79.7805,
      80.045,
      80.2925,
      80.726,
@@ -5810,10 +5841,10 @@
      71.7065,
      72.1745,
      72.1355,
-     72.1415
+     72.1415,
+     72.1715
     ],
     "ma50": [
-     83.7556,
      83.2674,
      82.901,
      82.642,
@@ -5852,10 +5883,10 @@
      76.8007,
      76.8931,
      76.9077,
-     76.9111
+     76.9111,
+     76.9005
     ],
     "ma200": [
-     97.783,
      97.8152,
      97.8466,
      97.9195,
@@ -5894,83 +5925,92 @@
      96.1225,
      96.0411,
      95.9223,
-     95.8058
+     95.8058,
+     95.6717
     ],
     "hi10": 80.25
    },
    "px_src": "close",
    "intraday": null,
    "size": {
-    "atr": 6.3393,
-    "atr_pct": 0.08352,
+    "atr": 6.1782,
+    "atr_pct": 0.07737,
     "stop_atr": 2.5,
-    "stop_dollars": 15.8482,
+    "stop_dollars": 15.4455,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 9,
-    "notional": 683.1
+    "notional": 718.65
    },
    "profile": {
     "vol20": 55.5,
-    "atr_pct": 6.193,
-    "beta": 1.052,
-    "r2": 0.5015,
+    "atr_pct": 6.201,
+    "beta": 1.044,
+    "r2": 0.4946,
     "block_label": "Data-center cooling",
     "block_kind": "cohort",
     "block_id": "901",
     "header": "",
     "named_near": "",
-    "line": "moves 56% vol  \u00b7  beta 1.05 to Data-center cooling  \u00b7  cohort explains 50%"
+    "line": "moves 56% vol  \u00b7  beta 1.04 to Data-center cooling  \u00b7  cohort explains 49%"
    },
    "next_moves": {
     "levels": [
      {
-      "key": "reclaim_above",
-      "price": 77.03999999999999,
-      "label": "HEALTHY",
-      "state": "HEALTHY",
-      "pct": 1.5019762845849716
+      "key": "stressed_below",
+      "price": 76.2375,
+      "label": "STRESSED",
+      "state": "STRESSED",
+      "pct": -4.524107701941138
      },
      {
       "key": "broken_below",
       "price": 73.83,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -2.7272727272727337
+      "pct": -7.539135879774572
      },
      {
       "key": "ma20_at",
-      "price": 72.1415,
+      "price": 72.17150000000001,
       "label": "MA20",
       "state": "BROKEN",
-      "pct": -4.951910408432159
+      "pct": -9.616155291170925
+     },
+     {
+      "key": "stop_at",
+      "price": 64.4045,
+      "label": "stop",
+      "state": "BROKEN",
+      "pct": -19.343143393863492
      }
     ],
     "stressed_below": 76.2375,
     "broken_below": 73.83,
-    "reclaim_above": 77.04,
-    "ma20_at": 72.1415,
-    "ma50_at": 76.9111,
-    "stop_at": 60.0518,
-    "line": "NEXT  \u00b7  HEALTHY 77.04 (+1.5%)  \u00b7  BROKEN 73.83 (-2.7%)  \u00b7  MA20 72.14 (-5.0%) \u2192 BROKEN"
+    "reclaim_above": null,
+    "ma20_at": 72.1715,
+    "ma50_at": 76.9005,
+    "stop_at": 64.4045,
+    "line": "NEXT  \u00b7  STRESSED 76.24 (-4.5%)  \u00b7  BROKEN 73.83 (-7.5%)  \u00b7  MA20 72.17 (-9.6%) \u2192 BROKEN  \u00b7  stop 64.40 (-19.3%) \u2192 BROKEN"
    },
    "history": {
-    "run_sessions": 3,
-    "state": "STRESSED",
-    "n": 12,
+    "run_sessions": 1,
+    "state": "HEALTHY",
+    "n": 11,
     "thin": false,
-    "sentence": "Stressed for 3 sessions. In the past year it was stressed 12 times: 7 times it recovered to healthy and 3 times it fell to broken, usually resolving within 1 sessions. Hysteresis means it stays stressed until a close above 77.04.",
-    "compact": "past 12 STRESSED \u00b7 reclaimed 7 \u00b7 broke 3 \u00b7 median 1 sessions",
-    "stressed_reclaimed": 7,
-    "stressed_broke": 3,
-    "stressed_median_sessions": 1
+    "sentence": "Healthy for 1 sessions. Over the past year this name's healthy runs usually lasted about 2 sessions (half ended between 1 and 7; the longest was 19). This run is about usual.",
+    "compact": "run 1 \u00b7 typical 2 (IQR 1-7, longest 19, n=11)",
+    "healthy_median": 2,
+    "healthy_p25": 1,
+    "healthy_p75": 7,
+    "healthy_max": 19
    },
    "last_transition": {
-    "date": "2026-11-24",
-    "from": "HEALTHY",
-    "to": "STRESSED"
+    "date": "2026-11-30",
+    "from": "STRESSED",
+    "to": "HEALTHY"
    }
   },
   {
@@ -5980,12 +6020,12 @@
    "single": false,
    "state": "EARLY",
    "prev": "EARLY",
-   "days": 4,
-   "close": 140.85,
-   "pull": 0.0215,
-   "d20": 0.1622,
-   "d50": -0.0671,
-   "d200": -0.3338,
+   "days": 5,
+   "close": 143.16,
+   "pull": 0.0164,
+   "d20": 0.1803,
+   "d50": -0.0462,
+   "d200": -0.3216,
    "stretch": "",
    "hist": {
     "n": 10,
@@ -5997,7 +6037,6 @@
    },
    "spark": {
     "close": [
-     178.2,
      182.91,
      189.91,
      189.44,
@@ -6036,10 +6075,10 @@
      137.39,
      131.13,
      136.34,
-     140.85
+     140.85,
+     143.16
     ],
     "ma20": [
-     188.043,
      187.6215,
      187.034,
      186.912,
@@ -6078,10 +6117,10 @@
      121.463,
      121.819,
      121.55,
-     121.19
+     121.19,
+     121.293
     ],
     "ma50": [
-     194.2682,
      192.8398,
      191.6622,
      190.8524,
@@ -6120,10 +6159,10 @@
      153.7228,
      152.827,
      151.8722,
-     150.9754
+     150.9754,
+     150.0952
     ],
     "ma200": [
-     213.5716,
      213.7512,
      213.9728,
      214.2804,
@@ -6162,74 +6201,75 @@
      212.6596,
      212.2679,
      211.8279,
-     211.4108
+     211.4108,
+     211.0176
     ],
-    "hi10": 137.88
+    "hi10": 140.85
    },
    "px_src": "close",
    "intraday": null,
    "size": {
-    "atr": 12.579,
-    "atr_pct": 0.08931,
+    "atr": 12.1847,
+    "atr_pct": 0.08511,
     "stop_atr": 2.5,
-    "stop_dollars": 31.4474,
+    "stop_dollars": 30.4617,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 4,
-    "notional": 563.4
+    "notional": 572.64
    },
    "profile": {
     "vol20": 66.6,
-    "atr_pct": 7.023,
-    "beta": 1.369,
-    "r2": 0.4518,
+    "atr_pct": 7.037,
+    "beta": 1.347,
+    "r2": 0.4414,
     "block_label": "Data-center cooling",
     "block_kind": "cohort",
     "block_id": "901",
     "header": "",
     "named_near": "",
-    "line": "moves 67% vol  \u00b7  beta 1.37 to Data-center cooling  \u00b7  cohort explains 45%"
+    "line": "moves 67% vol  \u00b7  beta 1.35 to Data-center cooling  \u00b7  cohort explains 44%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma50_at",
-      "price": 150.97539999999998,
+      "price": 150.0952,
       "label": "MA50",
       "state": "HEALTHY",
-      "pct": 7.188782392616244
+      "pct": 4.844369935736248
      },
      {
       "key": "broken_below",
-      "price": 126.8496,
+      "price": 129.582,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -9.939936102236423
+      "pct": -9.484492875104777
      },
      {
       "key": "ma20_at",
-      "price": 121.19000000000001,
+      "price": 121.293,
       "label": "MA20",
       "state": "BROKEN",
-      "pct": -13.958111466098677
+      "pct": -15.274518021793792
      }
     ],
-    "stressed_below": 130.986,
-    "broken_below": 126.8496,
+    "stressed_below": 133.8075,
+    "broken_below": 129.582,
     "reclaim_above": null,
-    "ma20_at": 121.19,
-    "ma50_at": 150.9754,
-    "stop_at": 109.4025,
-    "line": "NEXT  \u00b7  MA50 150.98 (+7.2%) \u2192 HEALTHY  \u00b7  BROKEN 126.85 (-9.9%)  \u00b7  MA20 121.19 (-14.0%) \u2192 BROKEN"
+    "ma20_at": 121.293,
+    "ma50_at": 150.0952,
+    "stop_at": 112.6983,
+    "line": "NEXT  \u00b7  MA50 150.10 (+4.8%) \u2192 HEALTHY  \u00b7  BROKEN 129.58 (-9.5%)  \u00b7  MA20 121.29 (-15.3%) \u2192 BROKEN"
    },
    "history": {
-    "run_sessions": 4,
+    "run_sessions": 5,
     "state": "EARLY",
     "n": 6,
     "thin": false,
-    "sentence": "Early for 4 sessions: above the 20-day, not yet above the 50-day. In the past year 6 early episodes resolved 0 times to healthy and 6 times back below the 20-day; conversions took about ? sessions.",
+    "sentence": "Early for 5 sessions: above the 20-day, not yet above the 50-day. In the past year 6 early episodes resolved 0 times to healthy and 6 times back below the 20-day; conversions took about ? sessions.",
     "compact": "past 6 EARLY \u00b7 HEALTHY first 0 \u00b7 median ? sessions",
     "early_healthy_first": 0,
     "early_median_sessions_to_healthy": null
@@ -6245,26 +6285,25 @@
    "role": "tracker",
    "cohort_id": 901,
    "single": false,
-   "state": "NONE",
+   "state": "EARLY",
    "prev": "NONE",
-   "days": 4,
-   "close": 406.13,
-   "pull": -0.0423,
-   "d20": -0.011,
-   "d50": -0.0732,
-   "d200": -0.1061,
+   "days": 1,
+   "close": 412.87,
+   "pull": -0.0122,
+   "d20": 0.0085,
+   "d50": -0.057,
+   "d200": -0.0906,
    "stretch": "",
    "hist": {
     "n": 13,
     "trough_vs_ma50": -0.0382,
     "held": 0.0,
     "broken_n": 6,
-    "broken_ret20": 0.0416,
+    "broken_ret20": 0.0433,
     "broken_deep": 0.1667
    },
    "spark": {
     "close": [
-     463.91,
      470.76,
      476.39,
      467.27,
@@ -6303,10 +6342,10 @@
      408.38,
      404.49,
      403.48,
-     406.13
+     406.13,
+     412.87
     ],
     "ma20": [
-     440.4125,
      441.3485,
      442.4915,
      444.011,
@@ -6345,10 +6384,10 @@
      418.0545,
      415.722,
      412.893,
-     410.6435
+     410.6435,
+     409.395
     ],
     "ma50": [
-     454.7378,
      454.4218,
      454.2172,
      454.0782,
@@ -6387,10 +6426,10 @@
      439.2732,
      438.9206,
      438.5558,
-     438.1918
+     438.1918,
+     437.8478
     ],
     "ma200": [
-     447.3587,
      447.7039,
      448.0779,
      448.5484,
@@ -6429,9 +6468,10 @@
      455.1512,
      454.9193,
      454.6428,
-     454.3533
+     454.3533,
+     454.0213
     ],
-    "hi10": 424.05
+    "hi10": 417.99
    },
    "px_src": "close",
    "intraday": {
@@ -6443,93 +6483,102 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     406.565,
-     402.59,
-     403.62,
-     404.38,
-     404.82,
-     404.18,
-     404.19,
-     405.855,
-     406.13,
-     406.13,
-     406.13,
-     406.13,
-     406.13,
-     406.13
+     411.94,
+     411.815,
+     410.255,
+     411.07,
+     411.12,
+     412.02,
+     412.645,
+     413.68,
+     413.24,
+     412.845,
+     411.94,
+     412.195,
+     411.7,
+     412.9
     ],
-    "ref": 403.48
+    "ref": 406.13
    },
    "size": {
-    "atr": 13.9085,
-    "atr_pct": 0.03425,
+    "atr": 12.9421,
+    "atr_pct": 0.03135,
     "stop_atr": 2.5,
-    "stop_dollars": 34.7712,
+    "stop_dollars": 32.3552,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
     "shares": 4,
-    "notional": 1624.52
+    "notional": 1651.48
    },
    "profile": {
-    "vol20": 26.58,
+    "vol20": 27.88,
     "atr_pct": 3.086,
-    "beta": 0.374,
-    "r2": 0.4887,
+    "beta": 0.381,
+    "r2": 0.4935,
     "block_label": "Data-center cooling",
     "block_kind": "cohort",
     "block_id": "901",
     "header": "",
     "named_near": "",
-    "line": "moves 27% vol  \u00b7  beta 0.37 to Data-center cooling  \u00b7  cohort explains 49%"
+    "line": "moves 28% vol  \u00b7  beta 0.38 to Data-center cooling  \u00b7  cohort explains 49%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma20_at",
-      "price": 410.6435,
+      "price": 409.395,
       "label": "MA20",
-      "state": "EARLY",
-      "pct": 1.1113436584345049
+      "state": "NONE",
+      "pct": -0.8416692905757306
+     },
+     {
+      "key": "ma50_at",
+      "price": 437.8478,
+      "label": "MA50",
+      "state": "HEALTHY",
+      "pct": 6.049797757163278
      },
      {
       "key": "broken_below",
-      "price": 390.12600000000003,
+      "price": 384.55080000000004,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -3.9406101494595225
+      "pct": -6.859108193862462
      }
     ],
-    "stressed_below": 402.8475,
-    "broken_below": 390.126,
+    "stressed_below": 397.0905,
+    "broken_below": 384.5508,
     "reclaim_above": null,
-    "ma20_at": 410.6435,
-    "ma50_at": 438.1918,
-    "stop_at": 371.3587,
-    "line": "NEXT  \u00b7  MA20 410.64 (+1.1%) \u2192 EARLY  \u00b7  BROKEN 390.13 (-3.9%)"
+    "ma20_at": 409.395,
+    "ma50_at": 437.8478,
+    "stop_at": 380.5147,
+    "line": "NEXT  \u00b7  MA20 409.39 (-0.8%) \u2192 NONE  \u00b7  MA50 437.85 (+6.0%) \u2192 HEALTHY  \u00b7  BROKEN 384.55 (-6.9%)"
    },
    "history": {
-    "run_sessions": 4,
-    "state": "NONE",
-    "n": 12,
+    "run_sessions": 1,
+    "state": "EARLY",
+    "n": 8,
     "thin": false,
-    "sentence": "Below the 20-day for 4 sessions. In the past year it spent 39 percent of sessions here, in 20 episodes that typically lasted 1 sessions (longest 22). 13 of them ended with a close back above the 20-day; 1 slid on to broken.",
-    "compact": "past 20 below the 20-day \u00b7 median 1 sessions \u00b7 39% of the year \u00b7 reclaimed 13 \u00b7 broke 1"
+    "sentence": "Early for 1 sessions: above the 20-day, not yet above the 50-day. In the past year 8 early episodes resolved 4 times to healthy and 4 times back below the 20-day; conversions took about 5 sessions.",
+    "compact": "past 8 EARLY \u00b7 HEALTHY first 4 \u00b7 median 5 sessions",
+    "early_healthy_first": 4,
+    "early_median_sessions_to_healthy": 5
    },
    "last_transition": {
-    "date": "2026-11-23",
-    "from": "BROKEN",
-    "to": "NONE"
+    "date": "2026-11-30",
+    "from": "NONE",
+    "to": "EARLY"
    }
   },
   {
@@ -6539,12 +6588,12 @@
    "single": false,
    "state": "EARLY",
    "prev": "EARLY",
-   "days": 2,
-   "close": 54.55,
-   "pull": 0.0033,
+   "days": 3,
+   "close": 54.5,
+   "pull": -0.0009,
    "d20": 0.0238,
-   "d50": -0.0011,
-   "d200": -0.109,
+   "d50": -0.0021,
+   "d200": -0.1089,
    "stretch": "",
    "hist": {
     "n": 7,
@@ -6556,7 +6605,6 @@
    },
    "spark": {
     "close": [
-     55.12,
      55.73,
      56.1,
      55.0,
@@ -6595,10 +6643,10 @@
      52.03,
      52.72,
      53.9,
-     54.55
+     54.55,
+     54.5
     ],
     "ma20": [
-     56.1415,
      55.9435,
      55.7445,
      55.594,
@@ -6637,10 +6685,10 @@
      53.876,
      53.6555,
      53.4,
-     53.2815
+     53.2815,
+     53.232
     ],
     "ma50": [
-     59.7722,
      59.4916,
      59.2286,
      58.964,
@@ -6679,10 +6727,10 @@
      54.7792,
      54.6746,
      54.6182,
-     54.611
+     54.611,
+     54.6142
     ],
     "ma200": [
-     61.6121,
      61.6248,
      61.6363,
      61.6548,
@@ -6721,9 +6769,10 @@
      61.4029,
      61.3434,
      61.2804,
-     61.2208
+     61.2208,
+     61.1581
     ],
-    "hi10": 54.37
+    "hi10": 54.55
    },
    "px_src": "close",
    "intraday": {
@@ -6735,94 +6784,94 @@
      "11:40",
      "12:11",
      "12:42",
-     "13:12",
+     "13:13",
      "13:44",
      "14:15",
      "14:46",
-     "15:17",
-     "15:48",
-     "15:56"
+     "15:18",
+     "15:49",
+     "15:58"
     ],
     "px": [
-     54.29,
-     54.57,
-     54.52,
-     54.51,
-     54.395,
-     54.48,
-     54.44,
-     54.565,
-     54.55,
-     54.55,
-     54.55,
-     54.55,
-     54.55,
-     54.55
+     54.79,
+     54.99,
+     54.815,
+     54.73,
+     54.78,
+     54.85,
+     54.87,
+     54.8101,
+     54.805,
+     54.725,
+     54.3,
+     54.315,
+     54.36,
+     54.475
     ],
-    "ref": 53.9
+    "ref": 54.55
    },
    "size": {
-    "atr": 1.8753,
-    "atr_pct": 0.03438,
+    "atr": 1.8221,
+    "atr_pct": 0.03343,
     "stop_atr": 2.5,
-    "stop_dollars": 4.6882,
+    "stop_dollars": 4.5552,
     "account": 10000.0,
     "risk_pct": 0.015,
     "source": "sizing.json",
     "risk_dollars": 150.0,
-    "shares": 31,
-    "notional": 1691.05
+    "shares": 32,
+    "notional": 1744.0
    },
    "profile": {
     "vol20": 25.34,
     "atr_pct": 3.183,
-    "beta": 0.294,
-    "r2": 0.2867,
+    "beta": 0.292,
+    "r2": 0.2808,
     "block_label": "Data-center cooling",
     "block_kind": "cohort",
     "block_id": "901",
     "header": "",
     "named_near": "",
-    "line": "moves 25% vol  \u00b7  beta 0.29 to Data-center cooling  \u00b7  cohort explains 29%"
+    "line": "moves 25% vol  \u00b7  beta 0.29 to Data-center cooling  \u00b7  cohort explains 28%"
    },
    "next_moves": {
     "levels": [
      {
       "key": "ma50_at",
-      "price": 54.611000000000004,
+      "price": 54.614200000000004,
       "label": "MA50",
       "state": "HEALTHY",
-      "pct": 0.11182401466545144
+      "pct": 0.20954128440366926
      },
      {
       "key": "ma20_at",
-      "price": 53.28150000000001,
+      "price": 53.232000000000006,
       "label": "MA20",
       "state": "NONE",
-      "pct": -2.325389550870738
+      "pct": -2.3266055045871425
      },
      {
       "key": "broken_below",
-      "price": 50.0204,
+      "price": 50.186,
       "label": "BROKEN",
       "state": "BROKEN",
-      "pct": -8.303574702108152
+      "pct": -7.915596330275232
      }
     ],
-    "stressed_below": 51.6515,
-    "broken_below": 50.0204,
+    "stressed_below": 51.8225,
+    "broken_below": 50.186,
     "reclaim_above": null,
-    "ma20_at": 53.2815,
-    "ma50_at": 54.611,
-    "stop_at": 49.8618,
-    "line": "NEXT  \u00b7  MA50 54.61 (+0.1%) \u2192 HEALTHY  \u00b7  MA20 53.28 (-2.3%) \u2192 NONE  \u00b7  BROKEN 50.02 (-8.3%)"
+    "ma20_at": 53.232,
+    "ma50_at": 54.6142,
+    "stop_at": 49.9447,
+    "line": "NEXT  \u00b7  MA50 54.61 (+0.2%) \u2192 HEALTHY  \u00b7  MA20 53.23 (-2.3%) \u2192 NONE  \u00b7  BROKEN 50.19 (-7.9%)"
    },
    "history": {
-    "run_sessions": 2,
+    "run_sessions": 3,
     "state": "EARLY",
     "n": 6,
     "thin": false,
-    "sentence": "Early for 2 sessions: above the 20-day, not yet above the 50-day. In the past year 6 early episodes resolved 2 times to healthy and 4 times back below the 20-day; conversions took about 5 sessions.",
+    "sentence": "Early for 3 sessions: above the 20-day, not yet above the 50-day. In the past year 6 early episodes resolved 2 times to healthy and 4 times back below the 20-day; conversions took about 5 sessions.",
     "compact": "past 6 EARLY \u00b7 HEALTHY first 2 \u00b7 median 5 sessions",
     "early_healthy_first": 2,
     "early_median_sessions_to_healthy": 5
@@ -6834,32 +6883,73 @@
    }
   }
  ],
- "alerts": [],
+ "alerts": [
+  {
+   "time": "15:58",
+   "name": "GOOG",
+   "from": "NONE",
+   "to": "EARLY",
+   "pull": -0.0036,
+   "d20": 0.0392,
+   "d50": -0.0713,
+   "card": "monitor/alert_2026-11-30_1558_GOOG.png"
+  },
+  {
+   "time": "12:11",
+   "name": "MU",
+   "from": "BROKEN",
+   "to": "NONE",
+   "pull": -0.1094,
+   "d20": -0.0484,
+   "d50": -0.2201,
+   "card": "monitor/alert_2026-11-30_1211_MU.png"
+  },
+  {
+   "time": "11:09",
+   "name": "CRWD",
+   "from": "BROKEN",
+   "to": "EARLY",
+   "pull": -0.0416,
+   "d20": 0.0254,
+   "d50": -0.0463,
+   "card": "monitor/alert_2026-11-30_1109_CRWD.png"
+  },
+  {
+   "time": "10:38",
+   "name": "AMZN",
+   "from": "NONE",
+   "to": "HEALTHY",
+   "pull": -0.0346,
+   "d20": 0.003,
+   "d50": 0.0129,
+   "card": "monitor/alert_2026-11-30_1038_AMZN.png"
+  }
+ ],
  "stretch": {
   "bands": {
    "S1": {
     "five_year": 16.6,
     "five_year_n": 73756,
-    "past_year": 24.6,
-    "past_year_n": 10905
+    "past_year": 24.4,
+    "past_year_n": 10913
    },
    "S2": {
     "five_year": 22.2,
     "five_year_n": 16739,
     "past_year": 34.2,
-    "past_year_n": 3076
+    "past_year_n": 3073
    },
    "S3": {
     "five_year": 30.0,
     "five_year_n": 7951,
-    "past_year": 41.0,
-    "past_year_n": 2006
+    "past_year": 40.9,
+    "past_year_n": 2002
    },
    "under5": {
     "five_year": 12.6,
     "five_year_n": 179973,
     "past_year": 17.2,
-    "past_year_n": 19277
+    "past_year_n": 19258
    }
   },
   "legend": [
@@ -6879,7 +6969,7 @@
    "S3": "15%+ over MA20"
   },
   "fallback": false,
-  "computed": "2026-11-27T17:00:52",
+  "computed": "2026-11-30T17:02:29",
   "five_year_span": [
    "2021-07-08",
    "2026-10-07"
@@ -6887,10 +6977,10 @@
   "five_year_names": 526,
   "past_year_span": [
    "2025-08-28",
-   "2026-11-27"
+   "2026-11-30"
   ],
   "past_year_sessions": 252
  },
- "clusters_file": "clusters_2026-11-20.csv",
+ "clusters_file": "clusters_2026-11-27.csv",
  "note": "read-only. no ticket, gate, picker, threshold, book row or subscriber delivery is touched."
 }
