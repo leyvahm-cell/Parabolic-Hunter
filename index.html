@@ -1343,6 +1343,9 @@ return `${from} → ${to} on the ${date.slice(5)} close · ${verb} · ${tail}`;
 // close. It reads the close copy alone, and an intraday document that names
 // a newer reference session means that copy is stale, so nothing shows.
 function actionLine(r) {
+// ADDED 2026-12-17: a core name or a holding never carries an ACTION line
+// (roster.csv `core` column, "Holdings ETF" group); its state still shows.
+if (r.core || r.holding) return "";
 const c = closeRule.by[r.name], lt = c && c.lt;
 if (!lt || !r.size || !r.size.stop_dollars) return "";
 if (lt.date !== closeRule.session || lt.to !== c.state) return "";
@@ -1401,7 +1404,7 @@ return `<div class="mline">past episodes: ${esc(bits.join(" · "))}</div>`;
 function memberCard(r, coh, offRoster) {
 if (r.state === "NO BARS") {
 return `<div class="mcard"><div class="mtop"><span class="sy">${esc(r.name)}</span>
-<span class="ro">${esc(r.role || "")}</span>
+<span class="ro">${esc(r.role || "")}${r.core ? " · core" : ""}</span>
 <span class="pill ${sKey(r.state)}">– NO BARS</span></div>
 <div class="mline nobars">no bars${r.last_bar ? " · last bar " + esc(r.last_bar) : ""}</div></div>`;
 }
@@ -1432,7 +1435,7 @@ const _sl = stretchLine(r.stretch);
 const st = _sl
 ? `<div class="mline str">STRETCH · ${esc(_sl)}</div>` : "";
 return `<div class="mcard"><div class="mtop">
-<span class="sy">${esc(r.name)}</span><span class="ro">${esc(r.role || "")}</span>
+<span class="sy">${esc(r.name)}</span><span class="ro">${esc(r.role || "")}${r.core ? " · core" : ""}</span>
 ${offRoster ? `<span class="ro" style="color:var(--s-warn)">not on roster</span>` : ""}
 <span class="pill ${sKey(r.state)}">${SGLYPH[r.state] || "?"} ${esc(r.state)}${r.days ? " · " + r.days + (r.days === 1 ? " session" : " sessions") : ""}${tag ? " · " + tag : ""}</span>
 </div>
@@ -1633,8 +1636,12 @@ return `<button class="chip ${sKey(s)}${n ? "" : " zero"}${filt === s ? " on" : 
 + `</div>`;
 // the count as a position: how many names ladder A holds at full, read on
 // the close rule (an intraday row uses its close copy, as the SIZE line does)
-const nFull = names.filter((r) => CARD_LADDER[closeRuleState(r)] === 1).length;
-html += `<div class="expline">exposure by ladder A: ${nFull} of ${names.length} at full</div>`;
+// AMENDED 2026-12-17: holdings are read for state only and never sized, so
+// they are not part of the ladder's position
+const ladNames = names.filter((r) => !r.holding);
+const nHold = names.length - ladNames.length;
+const nFull = ladNames.filter((r) => CARD_LADDER[closeRuleState(r)] === 1).length;
+html += `<div class="expline">exposure by ladder A: ${nFull} of ${ladNames.length} at full${nHold ? ` · ${nHold} holdings not counted` : ""}</div>`;
 // b. alert strip
 const al = (d.alerts || []);
 if (al.length) {
@@ -1673,7 +1680,7 @@ ${pick.length ? pick.map((r) => memberCard(r, r.single ? null : (byId[r.cohort_i
 pick.forEach((r) => done.add(r.name));
 }
 for (const c of (filt === "ALL" ? cohorts : [])) {
-const mem = names.filter((r) => r.cohort_id === c.id && !r.single);
+const mem = names.filter((r) => r.cohort_id === c.id && !r.single && !r.holding);
 if (!mem.length) continue;
 mem.forEach((r) => done.add(r.name));
 const b = Number.isFinite(c.breadth) ? c.breadth : null;
@@ -1684,6 +1691,15 @@ ${b !== null ? `<span class="bbar"><i class="${b < 0.5 ? "lo" : ""}" style="widt
 </div>
 ${c.note ? `<div class="cohnote">${esc(c.note)}</div>` : ""}
 ${mem.map((r) => memberCard(r, c, false)).join("")}</div>`;
+}
+// HOLDINGS ETF (added 2026-12-17): funds held, read for state and levels
+// only -- no ACTION line, no SIZE line -- in their own block before singles
+const holds = filt === "ALL" ? names.filter((r) => r.holding && !done.has(r.name)) : [];
+if (holds.length) {
+holds.forEach((r) => done.add(r.name));
+html += `<div class="coh hold"><div class="cohhd">
+<span class="lb">Holdings ETF</span><span class="live">state and levels · no ACTION, no size</span></div>
+${holds.map((r) => memberCard(r, null, false)).join("")}</div>`;
 }
 const singles = filt === "ALL" ? names.filter((r) => !done.has(r.name)) : [];
 if (singles.length) {
