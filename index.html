@@ -1620,13 +1620,16 @@ const names = (d.names || []).map((r) => Object.assign({}, r,
 { _as_of: d.as_of, _basis: d.basis }));
 const filt = stFilter();
 const nAct = names.filter((r) => actionLine(r)).length;
+// AMENDED 2026-12-17: the ACTION chip names the close its lines come from,
+// so during the session it reads as last night's instructions, not today's.
+const actLab = "Action · " + (closeRule.session ? closeRule.session.slice(5) + " close" : "last close");
 html += `<div class="chips">`
 + `<button class="chip fall${filt === "ALL" ? " on" : ""}" data-sfilter="ALL" aria-pressed="${filt === "ALL"}">All<span class="n">${names.length}</span></button>`
 + SORDER.map((s) => {
 const n = (d.counts || {})[s] || 0;
 return `<button class="chip ${sKey(s)}${n ? "" : " zero"}${filt === s ? " on" : ""}" data-sfilter="${esc(s)}" aria-pressed="${filt === s}"><span class="g">${SGLYPH[s]}</span>${esc(s === "NO BARS" ? "No run" : s[0] + s.slice(1).toLowerCase())}<span class="n">${n}</span></button>`;
 }).join("")
-+ `<button class="chip fall${nAct ? "" : " zero"}${filt === "ACTION" ? " on" : ""}" data-sfilter="ACTION" aria-pressed="${filt === "ACTION"}">Action tonight<span class="n">${nAct}</span></button>`
++ `<button class="chip fall${nAct ? "" : " zero"}${filt === "ACTION" ? " on" : ""}" data-sfilter="ACTION" aria-pressed="${filt === "ACTION"}">${esc(actLab)}<span class="n">${nAct}</span></button>`
 + `</div>`;
 // the count as a position: how many names ladder A holds at full, read on
 // the close rule (an intraday row uses its close copy, as the SIZE line does)
@@ -1663,7 +1666,7 @@ const done = new Set();
 if (filt !== "ALL") {
 // a filter: one flat list, newest flips first
 const pick = names.filter((r) => stFilterMatch(r, filt)).sort(stByAge);
-const lab = filt === "ACTION" ? "Action tonight" : (filt === "NO BARS" ? "No run" : filt[0] + filt.slice(1).toLowerCase());
+const lab = filt === "ACTION" ? actLab : (filt === "NO BARS" ? "No run" : filt[0] + filt.slice(1).toLowerCase());
 html += `<div class="coh sfilt" data-filter="${esc(filt)}"><div class="cohhd">
 <span class="lb">${esc(lab)}</span><span class="live">${pick.length} · newest first · tap the chip again for all</span></div>
 ${pick.length ? pick.map((r) => memberCard(r, r.single ? null : (byId[r.cohort_id] || null), false)).join("") : `<div class="empty">none on this document</div>`}</div>`;

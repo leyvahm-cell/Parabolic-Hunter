@@ -72,6 +72,10 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("ACTION: every card shown carries its ACTION line",ca.every(c=>c.querySelector(".actionline")));
   check("ACTION: its chip number matches",chip("ACTION").querySelector(".n").textContent.trim()===String(actAll.length));
   check("ACTION: remembered",stored()==="ACTION");
+  const want=`Action · ${doc.session.slice(5)} close`;
+  check(`ACTION: the chip names its close ("${want}")`,chip("ACTION").childNodes[0].textContent.trim()===want);
+  check("ACTION: the filtered list is headed the same",D.querySelector(".sfilt .lb").textContent.trim()===want);
+  check("ACTION: the chip does not say tonight",!/tonight/i.test(chip("ACTION").textContent));
   tap("ACTION");
   check("ACTION: tapping again shows all",cards().length===N);
 
