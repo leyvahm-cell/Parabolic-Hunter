@@ -2,7 +2,7 @@
 <style>body{font:13px ui-monospace,monospace;padding:16px;background:#111;color:#ddd}
 .ok::before{content:"ok   ";color:#5c5}.bad::before{content:"FAIL ";color:#f55}.bad{color:#f88}
 iframe{width:400px;height:300px;opacity:.01;position:fixed;bottom:0;right:0}</style>
-<h1 style="font-size:15px">SIZE line, ladder C multiplier</h1><div id="sum">running…</div><div id="out"></div>
+<h1 style="font-size:15px">SIZE line, card ladder (ladder A since 2026-12-17; ladder C wording pinned directly)</h1><div id="sum">running…</div><div id="out"></div>
 <script>
 // Runs on the frozen states_live.json (as_of 2026-10-09 17:02). That file has
 // no EARLY row, so each state is set on a copy of a frozen row: the renderer
@@ -28,30 +28,33 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("NVDA computes to 11 sh on the frozen row",base(nvda)===11);
 
   // all five states, on one row, exact text
-  for(const [st,lab,want] of [["HEALTHY","1.00",11],["EARLY","0.50",5],
-      ["STRESSED","0.25",2],["NONE","0.25",2],["BROKEN","0",0]]){
+  for(const [st,lab,want] of [["HEALTHY","1.00",11],["EARLY","0",0],
+      ["STRESSED","0",0],["NONE","0",0],["BROKEN","0",0]]){
     const r=copy(nvda);r.state=st;const t=line(r);
     const s=`at 1.5% risk: 11 sh × ${lab} (${st}) = ${want} sh`;
     check(st+": "+s,t.includes(s));
     check(st+": the notional follows the sized shares",
       t.includes("("+w.money(want*r.close)+")"));
   }
-  check("one constant holds the five multipliers",
+  check("ladder C is kept, unchanged",
     w.eval("JSON.stringify(LADDER_C)")===JSON.stringify({HEALTHY:1,EARLY:.5,STRESSED:.25,NONE:.25,BROKEN:0}));
+  check("ladder A is HEALTHY 1 and everything else 0",
+    w.eval("JSON.stringify(LADDER_A)")===JSON.stringify({HEALTHY:1,EARLY:0,STRESSED:0,NONE:0,BROKEN:0}));
+  check("the card table is ladder A",w.eval("CARD_LADDER===LADDER_A"));
 
   // the rounding
   const shaped=(sh,st)=>{const r=copy(nvda);r.state=st;
     r.size.stop_dollars=r.size.account*r.size.risk_pct/sh;return r;};
-  for(const [sh,st,want] of [[9,"STRESSED",2],[3,"STRESSED",0],[3,"EARLY",1],
-      [1,"EARLY",0],[7,"NONE",1],[8,"STRESSED",2],[4,"EARLY",2]]){
+  for(const [sh,st,want] of [[9,"STRESSED",0],[3,"HEALTHY",3],[3,"EARLY",0],
+      [1,"HEALTHY",1],[7,"NONE",0],[8,"BROKEN",0],[4,"HEALTHY",4]]){
     check(`${sh} sh ${st} rounds down to ${want}`,line(shaped(sh,st)).includes(`= ${want} sh`));
   }
   check("the example line reads as specified",
-    line(shaped(9,"STRESSED")).includes("at 1.5% risk: 9 sh × 0.25 (STRESSED) = 2 sh"));
+    line(shaped(9,"STRESSED")).includes("at 1.5% risk: 9 sh × 0 (STRESSED) = 0 sh"));
 
   // every frozen row
   let n=0;
-  const lad=w.eval("LADDER_C");
+  const lad=w.eval("CARD_LADDER");
   for(const r of rows){if(line(r).includes(`(${r.state}) = ${Math.floor(base(r)*lad[r.state])} sh`))n++;}
   check(`every frozen row renders its state and shares (${n}/${rows.length})`,n===rows.length);
 
@@ -64,7 +67,7 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   w.adoptStates({as_of:"2099-01-01T17:00:00-05:00",basis:"close",names:[{name:"NVDA",state:"EARLY"}]},"test");
   t=line(intr);
   check("intraday: the close copy's state is used, not the padded one",
-    t.includes("11 sh × 0.50 (EARLY) = 5 sh")&&!t.includes("BROKEN"));
+    t.includes("11 sh × 0 (EARLY) = 0 sh")&&!t.includes("BROKEN"));
   w.adoptStates({as_of:"2098-01-01T17:00:00-05:00",basis:"close",names:[{name:"NVDA",state:"NONE"}]},"test");
   check("an older close document does not replace it",line(intr).includes("(EARLY)"));
   w.adoptStates({as_of:"2099-06-01T10:00:00-05:00",basis:"intraday",names:[{name:"NVDA",state:"NONE"}]},"test");
@@ -77,8 +80,8 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("no size block, no line",line(ns)==="");
   check("a device account override still sizes first",(()=>{
     try{w.localStorage.setItem("walls_account","20000");}catch(e){return false;}
-    const r=copy(nvda);r.state="STRESSED";const x=line(r);
-    w.localStorage.removeItem("walls_account");return x.includes("23 sh × 0.25 (STRESSED) = 5 sh");})());
+    const r=copy(nvda);r.state="HEALTHY";const x=line(r);
+    w.localStorage.removeItem("walls_account");return x.includes("23 sh × 1.00 (HEALTHY) = 23 sh");})());
 
   // ACTION. Every close document here is dated past the page's own, so it
   // becomes the newest close copy; each step moves the date on.
@@ -88,7 +91,9 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   const act=(r)=>{host.innerHTML=w.memberCard(r,null,false);const e=host.querySelector(".actionline");
     return e?e.textContent.replace(/\s+/g," ").trim():"";};
   const H="HEALTHY",E="EARLY",T="STRESSED",N="NONE",B="BROKEN";
-  const PAIRS=[[H,E,"sell 50%","hold 4 of 9 sh"],[H,T,"sell 75%","hold 2 of 9 sh"],
+  // AMENDED 2026-12-17: the card is ladder A. C_PAIRS pins ladder C's
+  // wording through actionWords directly; PAIRS is what the card renders.
+  const C_PAIRS=[[H,E,"sell 50%","hold 4 of 9 sh"],[H,T,"sell 75%","hold 2 of 9 sh"],
    [H,N,"sell 75%","hold 2 of 9 sh"],[H,B,"sell all","hold 0 sh"],
    [E,H,"resume full","hold 9 sh"],[E,T,"sell 50%","hold 2 of 9 sh"],
    [E,N,"sell 50%","hold 2 of 9 sh"],[E,B,"sell all","hold 0 sh"],
@@ -98,7 +103,17 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
    [N,T,"no change","hold 2 of 9 sh"],[N,B,"sell all","hold 0 sh"],
    [B,H,"resume full","hold 9 sh"],[B,E,"resume 50%","hold 4 of 9 sh"],
    [B,T,"resume 25%","hold 2 of 9 sh"],[B,N,"resume 25%","hold 2 of 9 sh"]];
-  check("the table covers all 20 from/to pairs",new Set(PAIRS.map(p=>p[0]+p[1])).size===20);
+  check("the ladder C table covers all 20 from/to pairs",new Set(C_PAIRS.map(p=>p[0]+p[1])).size===20);
+  const LC=w.eval("LADDER_C");
+  for(const [a,b,v,h] of C_PAIRS){
+    const want=`${a} → ${b} on the 11-06 close · ${v} · ${h}`;
+    check("ladder C: "+want,w.actionWords(a,b,"2200-11-06",9,LC)===want);
+  }
+  const PAIRS=[];
+  for(const a of [H,E,T,N,B])for(const b of [H,E,T,N,B]){if(a===b)continue;
+    PAIRS.push(a===H?[a,b,"sell all","hold 0 sh"]:b===H?[a,b,"resume full","hold 9 sh"]:[a,b,"no change","hold 0 sh"]);}
+  check("the card table covers all 20 from/to pairs",new Set(PAIRS.map(p=>p[0]+p[1])).size===20);
+  check("no card pair is a partial line",PAIRS.every(p=>!p[2].includes("%")&&!p[3].includes(" of ")));
   for(const [a,b,v,h] of PAIRS){
     w.adoptStates(closeDoc(b,{date:"2200-11-06",from:a,to:b},"2200-11-06"),"test");
     const want=`ACTION ${a} → ${b} on the 11-06 close · ${v} · ${h}`;
@@ -107,7 +122,7 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   // a stale transition
   w.adoptStates(closeDoc(T,{date:"2200-11-05",from:H,to:T},"2200-11-06"),"test");
   check("no ACTION when the transition predates the most recent close",act(shaped(9,T))==="");
-  check("but the size line still shows",line(shaped(9,T)).includes("9 sh × 0.25 (STRESSED) = 2 sh"));
+  check("but the size line still shows",line(shaped(9,T)).includes("9 sh × 0 (STRESSED) = 0 sh"));
   // an intraday-only state: the row is padded, the close copy shows no change
   const quiet=shaped(9,B);quiet._basis="intraday";
   quiet.last_transition={date:"2200-11-07",from:H,to:B};
@@ -125,11 +140,11 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("not when an intraday document names a newer close than the copy",act(intra)==="");
   // the account, and a row with nothing to size
   yr=2400;
-  w.adoptStates(closeDoc(T,{date:"2400-11-06",from:H,to:T},"2400-11-06"),"test");
+  w.adoptStates(closeDoc(H,{date:"2400-11-06",from:T,to:H},"2400-11-06"),"test");
   check("the device account sizes ACTION too",(()=>{
     w.localStorage.setItem("walls_account","20000");
-    const r=copy(nvda);r.state=T;const x=act(r);
-    w.localStorage.removeItem("walls_account");return x.includes("hold 5 of 23 sh");})());
+    const r=copy(nvda);r.state=H;const x=act(r);
+    w.localStorage.removeItem("walls_account");return x.includes("resume full · hold 23 sh");})());
   const none=copy(nvda);delete none.size;
   check("no size block, no ACTION",act(none)==="");
   const off=copy(nvda);off.name="ZZZZ";
@@ -146,10 +161,16 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   // 2026-11-10: rounding to zero, both cases
   yr=2600;
   w.adoptStates(closeDoc("STRESSED",{date:"2600-11-06",from:"BROKEN",to:"STRESSED"},"2600-11-06"),"test");
-  check("the multiplier rounding to 0 says so (spec example)",
-    act(shaped(2,"STRESSED"))==="ACTION BROKEN → STRESSED on the 11-06 close · resume 25% · rounds to 0 of 2 sh at this account");
+  check("ladder C: the multiplier rounding to 0 says so (spec example)",
+    w.actionWords("BROKEN","STRESSED","2600-11-06",2,LC)==="BROKEN → STRESSED on the 11-06 close · resume 25% · rounds to 0 of 2 sh at this account");
+  check("ladder C: on a cut too",w.actionWords("HEALTHY","STRESSED","2600-11-07",2,LC).endsWith("sell 75% · rounds to 0 of 2 sh at this account"));
+  check("card: BROKEN → STRESSED is no change, nothing held",
+    act(shaped(2,"STRESSED"))==="ACTION BROKEN → STRESSED on the 11-06 close · no change · hold 0 sh");
   w.adoptStates(closeDoc("STRESSED",{date:"2600-11-07",from:"HEALTHY",to:"STRESSED"},"2600-11-07"),"test");
-  check("on a cut too",act(shaped(2,"STRESSED")).endsWith("sell 75% · rounds to 0 of 2 sh at this account"));
+  check("card: an exit from HEALTHY sells all",act(shaped(2,"STRESSED")).endsWith("sell all · hold 0 sh"));
+  w.adoptStates(closeDoc("HEALTHY",{date:"2600-11-08",from:"BROKEN",to:"HEALTHY"},"2600-11-08"),"test");
+  const zh=copy(nvda);zh.state="HEALTHY";zh.size.stop_dollars=zh.size.account*zh.size.risk_pct*1.002;
+  check("card: a zero full size resumes to 0 sh at this account",act(zh).endsWith("resume full · 0 sh at this account"));
   const zero=copy(nvda);zero.state="BROKEN";
   zero.size.stop_dollars=zero.size.account*zero.size.risk_pct*1.002;
   const zl=line(zero),bud=w.money(zero.size.account*zero.size.risk_pct);
@@ -160,7 +181,7 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
     const x=line(zero);w.localStorage.removeItem("walls_account");
     return x.includes("above the "+w.money(5000*zero.size.risk_pct)+" budget");})());
   const two=copy(nvda);two.state="STRESSED";two.size.stop_dollars=two.size.account*two.size.risk_pct/2;
-  check("a non-zero full size keeps the ladder line",line(two).includes("2 sh × 0.25 (STRESSED) = 0 sh"));
+  check("a non-zero full size keeps the ladder line",line(two).includes("2 sh × 0 (STRESSED) = 0 sh"));
   done();};
 }).catch(e=>{check("load: "+e.message,false);done();});
 </script>
