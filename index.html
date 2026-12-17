@@ -245,6 +245,11 @@ text-transform: uppercase; letter-spacing: .4px;
 .chip .g { font-size: 13px; line-height: 1; }
 .chip .n { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 900; }
 .chip.zero { opacity: .42; }
+/* STATE FILTER (added 2026-12-17): the chips are toggle buttons */
+button.chip { cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.chip.on { box-shadow: inset 0 -3px 0 currentColor; opacity: 1; }
+.chip.fall { color: var(--s-muted); }
+.expline { font-size: 11px; color: var(--s-muted); margin: -4px 0 10px; letter-spacing: .3px; }
 .chip.s-BROKEN { color: var(--s-bad); border-color: var(--s-bad); }
 .chip.s-STRESSED { color: var(--s-warn); border-color: var(--s-warn); }
 .chip.s-EARLY { color: var(--s-info); border-color: var(--s-info); }
@@ -1561,6 +1566,31 @@ extra += ` ${Math.round(age)} MIN OLD during RTH.`;
 }
 return `<div class="banner">SHOWING ${esc(basis)}-BASIS DATA — generated ${esc(d.as_of || "?")}${ageTxt} · source: ${esc(src)}.${extra}</div>`;
 }
+// STATE FILTER (added 2026-12-17). One filter at a time: ALL, one state, or
+// ACTION (the cards that carry an ACTION line from the latest close, read by
+// the same actionLine() the card prints). Remembered on this device only.
+// Inside a filter the cards sort by sessions in state, ascending, so the
+// newest flips come first; ALL keeps the cohort layout.
+const SFILTER_KEY = "walls_states_filter";
+function stFilter() {
+let f = "ALL";
+try { f = localStorage.getItem(SFILTER_KEY) || "ALL"; } catch {}
+return (f === "ACTION" || SORDER.includes(f)) ? f : "ALL";
+}
+function setStFilter(f) {
+try {
+if (f === "ALL") localStorage.removeItem(SFILTER_KEY);
+else localStorage.setItem(SFILTER_KEY, f);
+} catch {}
+}
+function stFilterMatch(r, f) {
+return f === "ALL" ? true : f === "ACTION" ? !!actionLine(r) : r.state === f;
+}
+function stByAge(a, b) {
+const x = Number.isFinite(a.days) ? a.days : Infinity;
+const y = Number.isFinite(b.days) ? b.days : Infinity;
+return x !== y ? x - y : String(a.name).localeCompare(String(b.name));
+}
 function statesView() {
 const d = statesDoc;
 if (!d) {
@@ -1584,11 +1614,24 @@ html += `<div class="dbgbar" style="margin:0 0 12px"><input id="stIn" class="dbg
 // the newest on-demand replies, rendered as member cards above the roster
 const q = msgs.filter((m) => m.kind === "stateq").slice(0, 2);
 html += q.map(stateQueryCard).join("");
-// b. summary chips
-html += `<div class="chips">` + SORDER.map((s) => {
+// b. summary chips -- AMENDED 2026-12-17: each is a filter toggle. Tapping
+// the active one again returns to ALL.
+const names = (d.names || []).map((r) => Object.assign({}, r,
+{ _as_of: d.as_of, _basis: d.basis }));
+const filt = stFilter();
+const nAct = names.filter((r) => actionLine(r)).length;
+html += `<div class="chips">`
++ `<button class="chip fall${filt === "ALL" ? " on" : ""}" data-sfilter="ALL" aria-pressed="${filt === "ALL"}">All<span class="n">${names.length}</span></button>`
++ SORDER.map((s) => {
 const n = (d.counts || {})[s] || 0;
-return `<div class="chip ${sKey(s)}${n ? "" : " zero"}"><span class="g">${SGLYPH[s]}</span>${esc(s === "NO BARS" ? "No run" : s[0] + s.slice(1).toLowerCase())}<span class="n">${n}</span></div>`;
-}).join("") + `</div>`;
+return `<button class="chip ${sKey(s)}${n ? "" : " zero"}${filt === s ? " on" : ""}" data-sfilter="${esc(s)}" aria-pressed="${filt === s}"><span class="g">${SGLYPH[s]}</span>${esc(s === "NO BARS" ? "No run" : s[0] + s.slice(1).toLowerCase())}<span class="n">${n}</span></button>`;
+}).join("")
++ `<button class="chip fall${nAct ? "" : " zero"}${filt === "ACTION" ? " on" : ""}" data-sfilter="ACTION" aria-pressed="${filt === "ACTION"}">Action tonight<span class="n">${nAct}</span></button>`
++ `</div>`;
+// the count as a position: how many names ladder A holds at full, read on
+// the close rule (an intraday row uses its close copy, as the SIZE line does)
+const nFull = names.filter((r) => CARD_LADDER[closeRuleState(r)] === 1).length;
+html += `<div class="expline">exposure by ladder A: ${nFull} of ${names.length} at full</div>`;
 // b. alert strip
 const al = (d.alerts || []);
 if (al.length) {
@@ -1613,13 +1656,20 @@ return `<div class="aitem">` + (url
 // d. cohort blocks in roster order, singles last. as_of rides on each row
 // so the sparkline can label its last point with the cycle clock without
 // the renderer reaching back up to the document.
-const names = (d.names || []).map((r) => Object.assign({}, r,
-{ _as_of: d.as_of, _basis: d.basis }));
 const cohorts = d.cohorts || [];
 const byId = {};
 cohorts.forEach((c) => { byId[c.id] = c; });
 const done = new Set();
-for (const c of cohorts) {
+if (filt !== "ALL") {
+// a filter: one flat list, newest flips first
+const pick = names.filter((r) => stFilterMatch(r, filt)).sort(stByAge);
+const lab = filt === "ACTION" ? "Action tonight" : (filt === "NO BARS" ? "No run" : filt[0] + filt.slice(1).toLowerCase());
+html += `<div class="coh sfilt" data-filter="${esc(filt)}"><div class="cohhd">
+<span class="lb">${esc(lab)}</span><span class="live">${pick.length} · newest first · tap the chip again for all</span></div>
+${pick.length ? pick.map((r) => memberCard(r, r.single ? null : (byId[r.cohort_id] || null), false)).join("") : `<div class="empty">none on this document</div>`}</div>`;
+pick.forEach((r) => done.add(r.name));
+}
+for (const c of (filt === "ALL" ? cohorts : [])) {
 const mem = names.filter((r) => r.cohort_id === c.id && !r.single);
 if (!mem.length) continue;
 mem.forEach((r) => done.add(r.name));
@@ -1632,7 +1682,7 @@ ${b !== null ? `<span class="bbar"><i class="${b < 0.5 ? "lo" : ""}" style="widt
 ${c.note ? `<div class="cohnote">${esc(c.note)}</div>` : ""}
 ${mem.map((r) => memberCard(r, c, false)).join("")}</div>`;
 }
-const singles = names.filter((r) => !done.has(r.name));
+const singles = filt === "ALL" ? names.filter((r) => !done.has(r.name)) : [];
 if (singles.length) {
 html += `<div class="coh"><div class="cohhd">
 <span class="lb">Singles</span><span class="live">no cohort / own story</span></div>
@@ -1987,6 +2037,14 @@ document.addEventListener("click", (e) => {
 if (e.target.closest("#dbgGo")) { sendDesk("debug"); return; }
 if (e.target.closest("#storyGo")) { sendDesk("story"); return; }
 if (e.target.closest("#stGo")) { sendState(); return; }
+// the STATES filter chips (2026-12-17): tap to filter, tap again for all
+const sfb = e.target.closest("[data-sfilter]");
+if (sfb) {
+const v = sfb.getAttribute("data-sfilter");
+setStFilter(v === stFilter() ? "ALL" : v);
+render();
+return;
+}
 if (e.target.closest("#deskset")) { setDeskTopic(); return; }
 // The account chip. An inline input rather than prompt(): a modal
 // blocks the page, and this is a number the reader may want to try a
