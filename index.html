@@ -1319,11 +1319,13 @@ return acct !== null ? Math.floor((acct * sz.risk_pct) / sz.stop_dollars) : sz.s
 function actionWords(from, to, date, shares, lad = CARD_LADDER) {
 const m0 = lad[from], m1 = lad[to];
 if (m0 === undefined || m1 === undefined) return "";
+// AMENDED 2026-12-17: a change that leaves the multiplier where it was prints
+// no line at all, so on the card only sell all and resume full ever show.
+if (m1 === m0) return "";
 const hold = Math.floor(shares * m1);
 // AMENDED 2026-11-10: a rise reads "resume", and a hold that rounds to 0 on
 // a non-zero multiplier says so. state_monitor.action_line is the same rule.
-const verb = m1 === m0 ? "no change"
-: m1 === 0 ? "sell all"
+const verb = m1 === 0 ? "sell all"
 : m1 < m0 ? `sell ${Math.round((m0 - m1) / m0 * 100)}%`
 : m1 === 1 ? "resume full"
 : `resume ${Math.round((m1 - m0) * 100)}%`;
@@ -1641,7 +1643,7 @@ html += `<details class="howto"><summary>How to read ▾</summary><div class="bo
 <b>Roles</b> — index: the name the theme is read from. amplifier: moves further than the index. tracker / member: follows. single: no cohort.<br><br>
 <b>States</b> — <b>● HEALTHY</b> above MA20 and MA50, pull shallower than pull_stress. <b>◆ EARLY</b> above MA20, below MA50. <b>▲ STRESSED</b> was HEALTHY inside 5 sessions, pull between the two thresholds. <b>■ BROKEN</b> pull at or past pull_broken — this one dominates. <b>– NONE</b> at or below MA20 and not BROKEN.<br><br>
 ${stretchLegendHtml()}
-<b>Size</b> — <b>size is set by volatility, not conviction: the same 1% of the account is at risk in every name at a 2.5-ATR stop.</b> ATR14 is last night's, from bars_daily highs, lows and closes. Shares are floored, so the risk at the stop is always a little under the budget, never over. The second figure scales that by the close-rule state, on ladder A (HEALTHY 1.00, every other state 0; ladder C until 2026-12-17), rounded down. <b>Action</b> appears only when the close rule changed the state on the most recent close, never on an intraday state: <i>sell all</i> on any exit from HEALTHY, <i>resume full</i> on any entry to it, and <i>no change</i> between two other states. There are no partial lines. A full size of 0 says that one share's stop already costs more than the risk budget. Tap the account figure to set it for this device; it is stored in this browser only and is never published, never sent to the desk and never written back to the VM. The PNG cards use the VM's value instead. None of this is advice to take the trade — it is arithmetic for a decision already made.<br><br>
+<b>Size</b> — <b>size is set by volatility, not conviction: the same 1% of the account is at risk in every name at a 2.5-ATR stop.</b> ATR14 is last night's, from bars_daily highs, lows and closes. Shares are floored, so the risk at the stop is always a little under the budget, never over. The second figure scales that by the close-rule state, on ladder A (HEALTHY 1.00, every other state 0; ladder C until 2026-12-17), rounded down. <b>Action</b> appears only when the close rule changed the state on the most recent close, never on an intraday state: <i>sell all</i> on any exit from HEALTHY and <i>resume full</i> on any entry to it. A change between two other states moves nothing, so it prints no Action line, and there are no partial lines. A full size of 0 says that one share's stop already costs more than the risk budget. Tap the account figure to set it for this device; it is stored in this browser only and is never published, never sent to the desk and never written back to the VM. The PNG cards use the VM's value instead. None of this is advice to take the trade — it is arithmetic for a decision already made.<br><br>
 <b>Cohort breadth and RS20</b> — these describe the group <i>today</i>. In the census test half a higher RS20 was followed by <b>lower</b> cohort excess over the next 40 sessions (26 of 32 cohorts, p=0.0005; at 20 sessions 22 of 32, p=0.05). A strong reading is not a reason to add. Breadth crossing 50% carried no excess versus random dates (census Parts A/B, 246 events, inside the null).<br><br>
 <b>Past episodes</b> — STRESSED and BROKEN <i>entries</i> in the window, a run counted once. Counts only: pullback depth and time-in-state did not persist across halves (+0.05, +0.19) and are not shown. Past episodes describe this name's history; they do not predict the next one.<br><br>
 <b>Danger</b> — STRESSED cards only. Of every HEALTHY-to-STRESSED entry on the five-year panel in the same ATR14% tercile (calm under 2.73, middle 2.73 to 3.62, violent over 3.62), the share that reached BROKEN first and the share that got back to HEALTHY first within 20 sessions. It describes the cell, not this run, and it does not predict it. The panel is today's names only, so the BROKEN share is understated.<br><br>

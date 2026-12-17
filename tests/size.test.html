@@ -106,18 +106,20 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("the ladder C table covers all 20 from/to pairs",new Set(C_PAIRS.map(p=>p[0]+p[1])).size===20);
   const LC=w.eval("LADDER_C");
   for(const [a,b,v,h] of C_PAIRS){
-    const want=`${a} → ${b} on the 11-06 close · ${v} · ${h}`;
-    check("ladder C: "+want,w.actionWords(a,b,"2200-11-06",9,LC)===want);
+    // AMENDED 2026-12-17: an unchanged multiplier prints nothing
+    const want=v==="no change"?"":`${a} → ${b} on the 11-06 close · ${v} · ${h}`;
+    check(`ladder C: ${a} → ${b}: ${want||"no line"}`,w.actionWords(a,b,"2200-11-06",9,LC)===want);
   }
   const PAIRS=[];
   for(const a of [H,E,T,N,B])for(const b of [H,E,T,N,B]){if(a===b)continue;
-    PAIRS.push(a===H?[a,b,"sell all","hold 0 sh"]:b===H?[a,b,"resume full","hold 9 sh"]:[a,b,"no change","hold 0 sh"]);}
+    PAIRS.push(a===H?[a,b,"sell all","hold 0 sh"]:b===H?[a,b,"resume full","hold 9 sh"]:[a,b,null,null]);}
   check("the card table covers all 20 from/to pairs",new Set(PAIRS.map(p=>p[0]+p[1])).size===20);
-  check("no card pair is a partial line",PAIRS.every(p=>!p[2].includes("%")&&!p[3].includes(" of ")));
+  check("only sell all and resume full are card lines",
+    new Set(PAIRS.filter(p=>p[2]).map(p=>p[2])).size===2&&PAIRS.filter(p=>!p[2]).length===12);
   for(const [a,b,v,h] of PAIRS){
     w.adoptStates(closeDoc(b,{date:"2200-11-06",from:a,to:b},"2200-11-06"),"test");
-    const want=`ACTION ${a} → ${b} on the 11-06 close · ${v} · ${h}`;
-    check(want,act(shaped(9,b))===want);
+    const want=v?`ACTION ${a} → ${b} on the 11-06 close · ${v} · ${h}`:"";
+    check(`card: ${a} → ${b}: ${want||"no line"}`,act(shaped(9,b))===want);
   }
   // a stale transition
   w.adoptStates(closeDoc(T,{date:"2200-11-05",from:H,to:T},"2200-11-06"),"test");
@@ -154,8 +156,13 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   w.adoptStates(frozen,"test");
   const moved=rows.filter(r=>r.last_transition&&r.last_transition.date===doc.session);
   const still=rows.filter(r=>!(r.last_transition&&r.last_transition.date===doc.session));
-  check(`every frozen row that moved on the close shows ACTION (${moved.filter(r=>act(r)).length}/${moved.length})`,
-    moved.length>0&&moved.every(r=>act(r).startsWith(`ACTION ${r.last_transition.from} → ${r.last_transition.to} on the 10-09 close`)));
+  // AMENDED 2026-12-17: only a move that changes the card multiplier prints
+  const CL=w.eval("CARD_LADDER");
+  const mv=moved.filter(r=>CL[r.last_transition.from]!==CL[r.last_transition.to]);
+  check(`every frozen row whose move changes the multiplier shows ACTION (${mv.filter(r=>act(r)).length}/${mv.length})`,
+    mv.every(r=>act(r).startsWith(`ACTION ${r.last_transition.from} → ${r.last_transition.to} on the 10-09 close`)));
+  check(`no frozen row whose move leaves it shows one (${moved.length-mv.length})`,
+    moved.filter(r=>!mv.includes(r)).every(r=>act(r)===""));
   check(`no frozen row with an older transition shows it (${still.filter(r=>!act(r)).length}/${still.length})`,
     still.length>0&&still.every(r=>act(r)===""));
   // 2026-11-10: rounding to zero, both cases
@@ -164,8 +171,8 @@ fetch("states_live.json").then(r=>r.json()).then(doc=>{
   check("ladder C: the multiplier rounding to 0 says so (spec example)",
     w.actionWords("BROKEN","STRESSED","2600-11-06",2,LC)==="BROKEN → STRESSED on the 11-06 close · resume 25% · rounds to 0 of 2 sh at this account");
   check("ladder C: on a cut too",w.actionWords("HEALTHY","STRESSED","2600-11-07",2,LC).endsWith("sell 75% · rounds to 0 of 2 sh at this account"));
-  check("card: BROKEN → STRESSED is no change, nothing held",
-    act(shaped(2,"STRESSED"))==="ACTION BROKEN → STRESSED on the 11-06 close · no change · hold 0 sh");
+  check("card: BROKEN → STRESSED moves nothing, so no line",
+    act(shaped(2,"STRESSED"))==="");
   w.adoptStates(closeDoc("STRESSED",{date:"2600-11-07",from:"HEALTHY",to:"STRESSED"},"2600-11-07"),"test");
   check("card: an exit from HEALTHY sells all",act(shaped(2,"STRESSED")).endsWith("sell all · hold 0 sh"));
   w.adoptStates(closeDoc("HEALTHY",{date:"2600-11-08",from:"BROKEN",to:"HEALTHY"},"2600-11-08"),"test");
