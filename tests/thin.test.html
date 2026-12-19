@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>THIN label</title>
+<style>body{font:13px ui-monospace,monospace;padding:16px;background:#111;color:#ddd}
+.ok::before{content:"ok   ";color:#5c5}.bad::before{content:"FAIL ";color:#f55}.bad{color:#f88}
+iframe{width:400px;height:300px;opacity:.01;position:fixed;bottom:0;right:0}</style>
+<h1 style="font-size:15px">THIN label on a NO BARS row that has bars (added 2026-12-19)</h1>
+<div id="sum">running…</div><div id="out"></div>
+<script>
+// Frozen states_live.json plus one NO BARS row carrying ANT's `thin` block
+// from the 2026-12-18 close, and one NO BARS row without it.
+let P=0,F=0;const FAILED=[];const out=document.getElementById("out");
+function check(l,c){c?P++:(F++,FAILED.push(l));out.insertAdjacentHTML("beforeend",`<div class="${c?"ok":"bad"}">${l.replace(/</g,"&lt;")}</div>`);}
+function done(){document.getElementById("sum").textContent=`${P} passed, ${F} failed`;}
+const ANT={name:"ANT",role:"single",cohort_id:null,single:true,state:"NO BARS",days:null,close:null,
+ thin:{first_bar:"2026-11-19",sessions:21,close:155.07,since_first:0.5959,high10:137.5,pull:0.1278,ma20:110.8223,d20:0.3993,ma50_in:30,ma50_from:"2027-02-03"}};
+const GHOST={name:"GHOSTX",role:"single",cohort_id:null,single:true,state:"NO BARS",days:null,close:null,last_bar:"2026-10-01"};
+fetch("states_live.json").then(r=>r.json()).then(doc=>{
+ const f=document.createElement("iframe");f.src="../index.html";document.body.appendChild(f);
+ f.onload=()=>{const w=f.contentWindow,D=w.document;
+  try{w.localStorage.removeItem("walls_states_filter");}catch(e){}
+  const d=JSON.parse(JSON.stringify(doc));d.as_of="2700-01-01T17:00:00-05:00";
+  d.names.push(ANT,GHOST);d.counts=Object.assign({},d.counts,{"NO BARS":((d.counts||{})["NO BARS"]||0)+2});
+  w.adoptStates(d,"test");w.eval('tab="states"');w.render();
+  const card=(n)=>[...D.querySelectorAll("#main .mcard")].find(c=>c.querySelector(".sy").textContent.trim()===n);
+  const a=card("ANT"),g=card("GHOSTX");
+  const pill=a&&a.querySelector(".pill").textContent.trim();
+  check(`ANT's pill reads "◌ THIN · 21 of 50 sessions" (got "${pill}")`,pill==="\u25CC THIN · 21 of 50 sessions");
+  check("ANT's card does not say NO BARS",a&&!/NO BARS|no bars/.test(a.textContent));
+  const ln=a&&a.querySelector(".thinline").textContent.trim();
+  check(`ANT's line (got "${ln}")`,ln==="since 11-19 · close 155.07 · pull +12.8% · vs MA20 +39.9% · MA50 from 2027-02-03");
+  check("ANT has no ENTRY line",a&&!a.querySelector(".entryline"));
+  check("a NO BARS row without thin keeps NO BARS",g&&g.querySelector(".pill").textContent.includes("NO BARS")&&g.querySelector(".nobars"));
+  D.querySelector('[data-sfilter="NO BARS"]').click();
+  check("ANT is still filed under the No run chip (the state is unchanged)",!!card("ANT")&&!!card("GHOSTX"));
+  D.querySelector('[data-sfilter="NO BARS"]').click();
+  done();};
+}).catch(e=>{check("load: "+e.message,false);done();});
+</script>

@@ -1,0 +1,148 @@
+<!doctype html><meta charset="utf-8"><title>ENTRY line and HEALTHY sort</title>
+<style>body{font:13px ui-monospace,monospace;padding:16px;background:#111;color:#ddd}
+.ok::before{content:"ok   ";color:#5c5}.bad::before{content:"FAIL ";color:#f55}.bad{color:#f88}
+iframe{width:400px;height:300px;opacity:.01;position:fixed;bottom:0;right:0}</style>
+<h1 style="font-size:15px">ENTRY line on HEALTHY cards, and the HEALTHY sort toggle (added 2026-12-19)</h1>
+<div id="sum">running…</div><div id="out"></div>
+<script>
+// Runs on the frozen states_live.json (close basis, session 2026-10-09), in a
+// fresh browser profile (see tests/README.md). Drives the page's own render()
+// and click handler. The expected values below were worked out by hand from
+// the frozen file -- close, the NEXT levels by key, size.atr -- not by the
+// page's functions, so a bug in entryExit/entryCushion cannot pass itself.
+//
+// cushion = (close - nearest downward exit) / ATR14, one decimal, half up.
+// Exits: stressed_below, ma20_at, broken_below. The stop is not an exit.
+const WANT={
+ // name: [band, exit key, exit price, cushion, shares, day, near band]
+ AMZN:["no flag","ma20_at",251.74,"1.9",10,1,true],
+ AMGN:["no flag","stressed_below",402.46,"1.1",5,1,true],
+ GOOG:["no flag","ma20_at",341.83,"0.7",7,5,true],
+ LLY: ["no flag","ma20_at",1158.14,"0.6",1,1,true],
+ CRL: ["no flag","stressed_below",295.23,"0.5",4,12,false],
+ NVDA:["no flag","stressed_below",227.28,"0.4",11,16,false],
+ TMO: ["no flag","ma20_at",657.35,"0.0",3,1,false],
+ PANW:["S1","stressed_below",398.91,"1.2",3,1,false],
+ CRWD:["S1","stressed_below",264.92,"1.0",5,1,false],
+ VST: ["S2","stressed_below",158.38,"0.4",8,1,false],
+};
+// band ascending (no flag, S1, S2, S3), cushion descending within band, name
+const FLIP=["AMZN","AMGN","GOOG","LLY","CRL","NVDA","TMO","PANW","CRWD","VST"];
+// sessions in state ascending, ties by name
+const NEWEST=["AMGN","AMZN","CRWD","LLY","PANW","TMO","VST","GOOG","CRL","NVDA"];
+let P=0,F=0;const FAILED=[];const out=document.getElementById("out");
+function check(l,c){c?P++:(F++,FAILED.push(l));out.insertAdjacentHTML("beforeend",`<div class="${c?"ok":"bad"}">${l.replace(/</g,"&lt;")}</div>`);}
+function done(){document.getElementById("sum").textContent=`${P} passed, ${F} failed`;
+ if(FAILED.length)document.getElementById("sum").insertAdjacentHTML("afterend",
+  "<div class='bad'>"+FAILED.map(x=>"<div>FAILED  "+x+"</div>").join("")+"</div>");}
+fetch("states_live.json").then(r=>r.json()).then(doc=>{
+ const f=document.createElement("iframe");f.src="../index.html";document.body.appendChild(f);
+ f.onload=()=>{const w=f.contentWindow,D=w.document;
+  try{w.localStorage.removeItem("walls_states_filter");w.localStorage.removeItem("walls_healthy_sort");
+      w.localStorage.removeItem("walls_account");}catch(e){}
+  const frozen=Object.assign(JSON.parse(JSON.stringify(doc)),{as_of:"2600-01-01T17:00:00-05:00"});
+  w.adoptStates(frozen,"test");
+  w.eval('tab="states"');w.render();
+  const cards=()=>[...D.querySelectorAll("#main .mcard")];
+  const nameOf=(c)=>{const e=c.querySelector(".sy");return e?e.textContent.trim():"";};
+  const byName={};doc.names.forEach(r=>byName[r.name]=r);
+  const healthy=doc.names.filter(r=>r.state==="HEALTHY").map(r=>r.name).sort();
+  const acctSet=w.eval("acctOverride()")!==null;
+  check("fixture: no account override on this profile (shares are the document's)",!acctSet);
+  check(`fixture: the ten HEALTHY names expected (${healthy.join(" ")})`,
+    JSON.stringify(healthy)===JSON.stringify(Object.keys(WANT).sort()));
+
+  // 1. the line, card by card, on the ALL view
+  const cardOf={};cards().forEach(c=>{cardOf[nameOf(c)]=c;});
+  for(const n of Object.keys(WANT)){
+    const [band,key,px,cu,sh,day,nb]=WANT[n];
+    const c=cardOf[n];
+    const el=c&&c.querySelector(".entryline");
+    const want=`ENTRY · ${band} · cushion ${cu} ATR · ${sh} sh · day ${day}`+(nb?" · NEAR BAND":"");
+    check(`${n}: ENTRY reads "${want}"`,el&&el.textContent.trim()===want);
+    const ex=w.entryExit(byName[n]);
+    check(`${n}: exit chosen is ${key} at ${px}`,ex&&ex.key===key&&Math.abs(ex.price-px)<0.006);
+    // directly under the size line, and both cushion inputs are on the card
+    const sz=c&&c.querySelector(".sizeline");
+    check(`${n}: the line sits directly under the size line`,sz&&el&&sz.nextElementSibling===el);
+    const atrTxt="ATR14 $"+byName[n].size.atr.toFixed(2);
+    check(`${n}: ATR14 is visible on the size line (${atrTxt})`,sz&&sz.textContent.includes(atrTxt));
+    const nx=c&&c.querySelector(".nextline");
+    check(`${n}: the NEXT line is on the card`,!!nx);
+    // shares are the size line's own figure
+    const szB=[...sz.querySelectorAll("b")].map(b=>b.textContent).filter(t=>/ sh$/.test(t));
+    check(`${n}: shares match the size line (${szB.slice(-1)[0]})`,szB.length&&szB.slice(-1)[0]===`${sh} sh`);
+    // no colour: no style, no extra class, no pill markup
+    check(`${n}: no colour or score on the line`,el&&el.className==="mline entryline"&&!el.querySelector("*")&&!el.getAttribute("style")&&!/score/i.test(el.textContent));
+  }
+  // synthetic: the stop is the nearest level below the close and must be
+  // skipped; a NONE-labelled threshold (EARLY->NONE ladder) still counts
+  const syn={name:"SYN",state:"HEALTHY",close:100,stretch:"S1",days:2,d50:0.2,
+    size:{atr:2.3,shares:8,stop_dollars:5,risk_pct:0.01,account:null},
+    next_moves:{levels:[{key:"stop_at",price:99,label:"stop"},{key:"stressed_below",price:97,label:"NONE"},
+      {key:"ma20_at",price:96,label:"MA20"},{key:"broken_below",price:101,label:"BROKEN"}]}};
+  check("synthetic: the stop at 99 is skipped, the NONE threshold at 97 is chosen",
+    w.entryExit(syn).key==="stressed_below"&&w.entryExit(syn).price===97);
+  check("synthetic: a level above the close (BROKEN 101) is skipped",w.entryExit(syn).price<100);
+  check("synthetic: cushion (100-97)/2.3 = 1.3",w.entryCushion(syn)===1.3);
+  check("synthetic: no exit below the close -> cushion n/a",
+    w.entryText(Object.assign({},syn,{close:90}))==="ENTRY · S1 · cushion n/a ATR · 8 sh · day 2");
+  check("the stop is never chosen as the exit",Object.keys(WANT).every(n=>w.entryExit(byName[n]).key!=="stop_at"));
+  check("an exit above the close is never chosen (TMO MA20 657.35 < close 658.02, STRESSED 645.63 lower)",
+    w.entryExit(byName.TMO).key==="ma20_at");
+
+  // 2. absence on every non-HEALTHY card
+  const non=cards().filter(c=>byName[nameOf(c)]&&byName[nameOf(c)].state!=="HEALTHY");
+  check(`no ENTRY line on any of the ${non.length} non-HEALTHY cards`,non.length>0&&non.every(c=>!c.querySelector(".entryline")));
+  check("entryText is empty for every other state",["STRESSED","BROKEN","EARLY","NONE","NO BARS"].every(s=>
+    w.entryText(Object.assign({},byName.PANW,{state:s}))===""));
+  check("ENTRY lines on the ALL view = HEALTHY names",D.querySelectorAll("#main .entryline").length===healthy.length);
+
+  // 3. the toggle only inside HEALTHY
+  check("no sort toggle on the ALL view",!D.querySelector("[data-hsort]"));
+  D.querySelector('[data-sfilter="STRESSED"]').click();
+  check("no sort toggle under another filter",!D.querySelector("[data-hsort]"));
+  D.querySelector('[data-sfilter="STRESSED"]').click();
+
+  // 4. HEALTHY defaults to least likely to flip first
+  D.querySelector('[data-sfilter="HEALTHY"]').click();
+  const order=()=>cards().map(nameOf);
+  const on=()=>[...D.querySelectorAll("[data-hsort].on")].map(b=>b.getAttribute("data-hsort")).join();
+  check("HEALTHY shows two toggle buttons",D.querySelectorAll("[data-hsort]").length===2
+    &&D.querySelector('[data-hsort="newest"]').textContent.trim()==="newest first"
+    &&D.querySelector('[data-hsort="cushion"]').textContent.trim()==="least likely to flip first");
+  check("default is least likely to flip first",on()==="cushion");
+  check("the header says so",D.querySelector(".sfilt .live").textContent.includes("least likely to flip first"));
+  check(`order: ${FLIP.join(" ")} (got ${order().join(" ")})`,JSON.stringify(order())===JSON.stringify(FLIP));
+  // the rule itself, read off the cards: band ascending, cushion desc, name
+  const R={"no flag":0,S1:1,S2:2,S3:3};
+  let ok=true;const o=order();
+  for(let i=1;i<o.length;i++){const a=WANT[o[i-1]],b=WANT[o[i]];
+    const k=R[a[0]]-R[b[0]]||(+b[3])-(+a[3])||o[i-1].localeCompare(o[i]);if(k>0)ok=false;}
+  check("adjacent pairs obey band asc, then cushion desc, then name",ok);
+  check("a high-cushion S1 (PANW 1.2) still follows the lowest no-flag (TMO 0.0)",o.indexOf("TMO")<o.indexOf("PANW"));
+
+  // 5. toggle to newest first
+  D.querySelector('[data-hsort="newest"]').click();
+  check("newest first: the toggle is on",on()==="newest");
+  check("newest first: the header says so",D.querySelector(".sfilt .live").textContent.includes("newest first"));
+  check(`newest order: ${NEWEST.join(" ")} (got ${order().join(" ")})`,JSON.stringify(order())===JSON.stringify(NEWEST));
+  check("newest first: remembered on this device",w.localStorage.getItem("walls_healthy_sort")==="newest");
+  w.render();
+  check("newest first survives a re-render",on()==="newest"&&JSON.stringify(order())===JSON.stringify(NEWEST));
+  D.querySelector('[data-hsort="cushion"]').click();
+  check("back to least likely: order restored",on()==="cushion"&&JSON.stringify(order())===JSON.stringify(FLIP));
+  check("the default clears the memory",w.localStorage.getItem("walls_healthy_sort")===null);
+  w.localStorage.setItem("walls_healthy_sort","bogus");w.render();
+  check("a stale stored value falls back to the cushion default",on()==="cushion");
+  w.localStorage.removeItem("walls_healthy_sort");
+  check("the filter stayed HEALTHY throughout",cards().every(c=>byName[nameOf(c)].state==="HEALTHY")&&cards().length===10);
+  // the toggle does not touch other filters' sort
+  D.querySelector('[data-hsort="newest"]').click();D.querySelector('[data-hsort="cushion"]').click();
+  D.querySelector('[data-sfilter="NONE"]').click();
+  const ds=cards().map(c=>byName[nameOf(c)].days);
+  check("other filters still sort newest first",ds.every((d,i)=>i===0||(Number.isFinite(ds[i-1])?ds[i-1]:1e9)<=(Number.isFinite(d)?d:1e9)));
+  D.querySelector('[data-sfilter="NONE"]').click();
+  done();};
+}).catch(e=>{check("load: "+e.message,false);done();});
+</script>
